@@ -104,6 +104,18 @@ main{max-width:960px;margin:0 auto;padding:24px max(4vw,16px) 40px}
 .btn.go{background:var(--orange);border-color:var(--orange);color:var(--navy)}
 .reshead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .reshead h2{font-weight:900;font-size:clamp(24px,3.4vw,34px);margin:0;line-height:1.1}
+.rstick{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -12px;padding:8px 12px 2px}
+.rstick.stuck{box-shadow:0 8px 12px -10px rgba(0,0,0,.35);border-bottom:1px solid var(--line);margin-bottom:12px}
+.rstick .rset{display:none}
+.rstick.compact .rset{display:inline-flex}
+.rstick.compact #mode{display:none}
+.rstick.compact.open #mode{display:block;max-height:55vh;overflow:auto;padding:0;background:none}
+.rstick.compact .favbar .hint{display:none}
+.rstick.compact .reshead{margin-bottom:6px}
+.rstick.compact .reshead h2{font-size:clamp(18px,2.4vw,22px)}
+.rstick.compact .bar,.rstick.compact .favbar{margin-bottom:6px}
+.rstick.compact .btn{min-height:40px;padding-top:6px;padding-bottom:6px}
+@media (max-width:700px){.rstick.compact #reset,.rstick.compact [data-go=back]{display:none}}
 .favbar{margin:0 0 12px}.favbar .btn small{background:var(--hl);border-radius:999px;padding:1px 8px;margin-left:8px;font-size:13px}
 .btn.fav[aria-pressed=true]{background:#fde3e4;border-color:#f58a8f;color:#14233a}
 .lab .lim{font-weight:600;color:var(--soft);font-size:13px}
@@ -2754,6 +2766,11 @@ window.__refineClick=(e,st)=>{
 window.__showPicks=false;
 window.__bar=p=>{if(!p)return '<span class="hint" style="margin:0">Tu n’as rien choisi : voici tous les métiers. Clique sur une étape en haut pour commencer.</span>';const n=(p.match(/class="pick/g)||[]).length,o=window.__showPicks;
  return `<button class="ptog" data-tp="1" aria-expanded="${o}">${o?'Masquer mes choix':'Afficher mes choix'}<small>${n}</small></button>${o?p:''}`};
+// En-tête des résultats qui reste en haut de l'écran ; en descendant, il se resserre (les réglages s'ouvrent avec « Réglages »)
+window.addEventListener('scroll',()=>{const r=document.getElementById('rstick');if(!r)return;const y=window.scrollY,top=document.getElementById('view').offsetTop,c=r.classList.contains('compact');
+ if(!c&&y>top+20)r.classList.add('compact');else if(c&&y<top-20){r.classList.remove('compact','open');document.getElementById('rset').setAttribute('aria-expanded','false')}
+ r.classList.toggle('stuck',y>top+8)},{passive:true});
+document.addEventListener('click',e=>{const b=e.target.closest('#rset');if(!b)return;const r=document.getElementById('rstick'),o=r.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Réglages ▴':'Réglages ▾'});
 // Nombre maximum de choix par étape (les « Éviter » ne sont pas limités)
 window.__LIM={e:5,q:3,v:5,t:3,s:3,cy:5,d:3};
 window.__full=(n,max)=>{if(n<max)return false;toast.innerHTML=`Tu as déjà fait <b>${max} choix</b> ici, c’est le maximum. Retire un choix pour en ajouter un autre : en gardant l’essentiel, tes métiers ressortent mieux.`;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toast.hidden=true,7000);return true};
@@ -2903,8 +2920,8 @@ function card(s,m,pos,open){
 }
 const opened=new Set(),fav=new Set();let favOnly=false;const RST={minK:null,rd:new Set(),rp:false,ra:false};const finalList=()=>{const [b,pos]=results();return Object.assign(window.__refine(b,pos,RST,DATA),{pos})};
 function drawResults(){
- view.innerHTML=`<div class="reshead"><h2 id="rt"></h2><span class="btns"><button class="btn go" id="keep">Garder mes résultats</button><button class="btn" data-go="back">◀ Modifier mes choix</button><button class="btn" id="reset">Recommencer</button></span></div>
- <div class="bar" id="bar"></div><div class="favbar" id="favbar"></div><div class="mode" id="mode" role="group" aria-label="Quels métiers afficher ?"></div>
+ view.innerHTML=`<div class="rstick" id="rstick"><div class="reshead"><h2 id="rt"></h2><span class="btns"><button class="btn go" id="keep">Garder mes résultats</button><button class="btn" data-go="back">◀ Modifier mes choix</button><button class="btn" id="reset">Recommencer</button><button class="btn rset" id="rset" aria-expanded="false">Réglages ▾</button></span></div>
+ <div class="bar" id="bar"></div><div class="favbar" id="favbar"></div><div class="mode" id="mode" role="group" aria-label="Quels métiers afficher ?"></div></div>
  <div class="cards" id="cards"></div><button class="btn more" id="more" hidden>Voir plus de métiers</button>`;
  drawCards();
 }
@@ -3105,8 +3122,8 @@ function card(s,m,pos,open){
  <div>${m.k.length?`<h4>Comment on travaille</h4><ul>${m.k.map(i=>`<li>${esc(DATA.C[i])}</li>`).join('')}</ul>`:''}${m.s.length?`<h4>Qualités utiles</h4><ul>${m.s.map(i=>`<li>${esc(DATA.S[i])}</li>`).join('')}</ul>`:''}</div></div>`:''}</article>`;
 }
 function drawResults(){
- view.innerHTML=`<div class="reshead"><h2 id="rt"></h2><span class="btns"><button class="btn go" id="keep">Garder mes résultats</button><button class="btn" data-go="back">◀ Modifier mes choix</button><button class="btn" id="reset">Recommencer</button></span></div>
- <div class="bar" id="bar"></div><div class="favbar" id="favbar"></div><div class="mode" id="mode" role="group" aria-label="Quels métiers afficher ?"></div>
+ view.innerHTML=`<div class="rstick" id="rstick"><div class="reshead"><h2 id="rt"></h2><span class="btns"><button class="btn go" id="keep">Garder mes résultats</button><button class="btn" data-go="back">◀ Modifier mes choix</button><button class="btn" id="reset">Recommencer</button><button class="btn rset" id="rset" aria-expanded="false">Réglages ▾</button></span></div>
+ <div class="bar" id="bar"></div><div class="favbar" id="favbar"></div><div class="mode" id="mode" role="group" aria-label="Quels métiers afficher ?"></div></div>
  <div class="cards" id="cards"></div><button class="btn more" id="more" hidden>Voir plus de métiers</button>`;
  drawCards();
 }
