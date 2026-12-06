@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('vmmi-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* VOICE everyday, public : visiteurs seuls sur PC de la Cité des Métiers, tutoiement
    IDEA un chemin en 5 étapes, comme le chemin du portail : une question à la fois, puis tes métiers
@@ -137,7 +138,8 @@ main{max-width:960px;margin:0 auto;padding:24px max(4vw,16px) 40px}
 .card{border:2px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--bg);border-left-width:8px}
 .card h3{margin:0;font-size:19px;line-height:1.25;font-weight:800}
 .meta{display:flex;flex-wrap:wrap;gap:6px 12px;margin:6px 0 8px;font-size:14px;color:var(--soft)}
-.badge{background:var(--orange);color:#2a1700;border-radius:6px;padding:1px 8px;font-weight:700}
+.meta{align-items:center}
+.badge{display:inline-flex;align-items:center;background:var(--orange);color:#2a1700;border-radius:999px;padding:3px 11px;font-weight:700;font-size:14px;line-height:1.25;white-space:nowrap}
 .score{font-weight:700;color:var(--ink)}
 .card p{margin:0 0 10px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -187,11 +189,12 @@ footer{max-width:960px;margin:0 auto;padding:0 max(4vw,16px) 32px;color:var(--so
 .top.v-adultes{box-shadow:inset 0 -10px 0 var(--blue)}
 .top.v-jeunes .st[aria-current=step] b{background:var(--orange)}
 .top.v-adultes .st[aria-current=step] b{background:var(--blue)}
+.top .st.res[aria-current=step] b{background:var(--navy);color:#fff}
 .rf{background:var(--panel);border-radius:16px;padding:10px 14px;margin:-6px 0 16px}
 .rf summary{cursor:pointer;font-weight:800;min-height:36px;display:flex;align-items:center;gap:8px}
 .rf .nf{background:var(--orange);color:#14233a;border-radius:999px;padding:1px 10px;font-size:13px}
 .rfin{padding:4px 0 8px}
-.pct{display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--pc) 30%,transparent);border:2px solid var(--pc);border-radius:999px;padding:3px 12px 3px 6px;color:var(--ink);font-weight:600}
+.pct{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--pc) 30%,transparent);border:2px solid var(--pc);border-radius:999px;padding:3px 12px 3px 6px;color:var(--ink);font-weight:600}
 .pct b{font-weight:900;font-size:16px}
 .pct small{color:var(--soft);font-weight:600}
 .pbar{display:inline-block;width:54px;height:10px;border-radius:999px;background:rgba(255,255,255,.7);overflow:hidden;border:1px solid var(--pc)}
@@ -217,6 +220,11 @@ footer{max-width:960px;margin:0 auto;padding:0 max(4vw,16px) 32px;color:var(--so
 .hdot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--pc);border:1px solid rgba(0,0,0,.2);vertical-align:-1px}
 .hnote{margin:16px 0 0;color:var(--soft);font-size:15px}
 @media(max-width:700px){.hbtn{position:static;margin:0 0 10px}}
+.hbar{position:absolute;top:0;right:0;z-index:2;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hbar .hbtn{position:static;margin:0}
+.tbtn{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);box-shadow:none}
+.hbtn:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media(max-width:700px){.hbar{position:static;justify-content:flex-start;margin:0 0 10px}.hbar .hbtn{margin:0}}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:12px}
 .kbox{background:var(--panel);border-radius:16px;padding:16px}
 .kbox h3{margin:0 0 10px;font-weight:900;font-size:18px}
@@ -290,7 +298,8 @@ footer{max-width:960px;margin:0 auto;padding:0 max(4vw,16px) 32px;color:var(--so
  .card{padding:14px 14px 14px 12px}
  .card h3{font-size:17px}
  .acts a,.acts .btn{flex:1 1 auto;justify-content:center;text-align:center}
- .pct{flex-wrap:wrap}
+ .meta .pct{flex-basis:auto}
+ .pbar{width:40px}
  .up{bottom:128px;right:12px;padding:10px 14px;min-height:44px;font-size:15px}
  .help{padding:0}
  .hbox{border-radius:0;min-height:100%;padding:16px 14px 24px}
@@ -307,6 +316,24 @@ footer{max-width:960px;margin:0 auto;padding:0 max(4vw,16px) 32px;color:var(--so
  .reshead .btns{flex-wrap:wrap}
 }
 .badge.acc{background:#5fc59e;color:#0d2a1f}
+/* Téléphone et tablette : badges et filtres « Emploi » plus lisibles */
+.emp .sh{display:none}
+@media (max-width:900px){
+ .emp .lg{display:none}.emp .sh{display:inline}
+ .emp .chip{flex:1 1 calc(50% - 8px);display:inline-flex;align-items:center;justify-content:center;text-align:center;font-weight:800}
+ .emp .lab{flex-basis:100%}
+ .emp .chip{padding:8px 10px;white-space:nowrap}
+ .meta::after{content:"";flex-basis:100%;order:2}
+ .meta>*{order:1}
+ .meta .pct{order:3}
+}
+@media (max-width:700px){
+ .meta{gap:6px 8px}
+ .meta>span:first-child{flex-basis:100%}
+}
+@media (max-width:400px){
+ .pct .pw{font-size:13px}.pct small{font-size:12px}.pct b{font-size:15px}
+}
 .scope{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:var(--panel);border-radius:16px;padding:10px 12px;margin:0 0 14px}
 .scope .lab{font-weight:800}
 .scope .segs{display:flex;flex-wrap:wrap;gap:8px}
@@ -318,7 +345,7 @@ footer{max-width:960px;margin:0 auto;padding:0 max(4vw,16px) 32px;color:var(--so
 .emp .lab{font-weight:800;margin-right:4px}
 .emp [data-rp],.scope [data-sc="1"]{--bc:var(--orange);--bi:#2a1700}
 .emp [data-ra],.scope [data-sc="2"]{--bc:#5fc59e;--bi:#0d2a1f}
-.emp .chip,.scope [data-sc="1"],.scope [data-sc="2"]{border-color:var(--bc);background:color-mix(in srgb,var(--bc) 14%,#fff);font-weight:700}
+.emp .chip,.scope [data-sc="1"],.scope [data-sc="2"]{border-color:var(--bc);background:color-mix(in srgb,var(--bc) 14%,var(--bg));color:var(--ink);font-weight:700}
 .emp .chip[aria-pressed=true],.scope [data-sc="1"][aria-pressed=true],.scope [data-sc="2"][aria-pressed=true]{background:var(--bc);border-color:var(--bc);color:var(--bi)}
 .emp .chip[aria-pressed=true] small,.scope .seg[aria-pressed=true][data-sc] small{color:var(--bi);opacity:.85}
 .emp .chip::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bc);margin-right:8px;vertical-align:middle}
@@ -328,7 +355,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 </head>
 <body>
 <header class="top"><div class="in">
-<button class="hbtn" id="help-open" aria-haspopup="dialog">? Aide</button>
+<div class="hbar"><button class="hbtn tbtn" id="theme" type="button"></button><button class="hbtn" id="help-open" aria-haspopup="dialog">? Aide</button></div>
 <p class="owner"><span>Un outil de la <strong>Cité des Métiers de Charleroi</strong></span><span id="sw"></span></p>
 <div id="vb"></div>
 <h1>Vers mon métier idéal</h1>
@@ -363,7 +390,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 <h3>Les deux parcours</h3>
 <ul>
 <li><b>Je découvre les métiers</b> (3 étapes) : 37 envies en langage simple, 12 questions sur la façon de travailler, 20 qualités « Je suis… ». Conseillé pour un public jeune, peu familier du vocabulaire professionnel, ou sans projet.</li>
-<li><b>J’affine mon projet</b> (5 étapes) : 441 verbes d’action, 55 conditions de travail, 622 lieux ou employeurs, 26 qualités et 14 domaines. Conseillé pour un projet déjà en réflexion.</li>
+<li><b>J’affine mon projet</b> (5 étapes) : 441 verbes d’action (6 par rubrique au départ, les autres par « Voir » ou par la recherche), 55 conditions de travail, 29 types de lieux (et 622 lieux précis par la recherche), 26 qualités et 14 domaines. Conseillé pour un projet déjà en réflexion.</li>
 </ul>
 <h3>D’où viennent les données</h3>
 <ul>
@@ -2748,7 +2775,7 @@ window.__refine=(base,pos,st,DATA)=>{
  const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  let html='';
  if(pos>=2){html+=`<div class="mode" role="group" aria-label="Quels métiers afficher ?"><span class="lab">Afficher les métiers avec :</span><button class="seg" data-mink="1" aria-pressed="${k==1}">Au moins un de mes choix<small>${pl(n1)}</small></button><button class="seg" data-mink="99" aria-pressed="${k==pos}">Tous mes choix en même temps<small>${pl(nAll)}</small></button></div>`}
- html+=`<div class="emp" role="group" aria-label="Emploi"><span class="lab">Emploi :</span><button class="chip" data-rp="1" aria-pressed="${st.rp}">Seulement les métiers qui recrutent (en pénurie)<small>${pc}</small></button><button class="chip" data-ra="1" aria-pressed="${st.ra}">Seulement les métiers accessibles<small>${ac}</small></button></div>`;
+ html+=`<div class="emp" role="group" aria-label="Emploi"><span class="lab">Emploi :</span><button class="chip" data-rp="1" aria-pressed="${st.rp}"><span class="lg">Seulement les métiers qui recrutent (en pénurie)</span><span class="sh">Qui recrutent</span><small>${pc}</small></button><button class="chip" data-ra="1" aria-pressed="${st.ra}"><span class="lg">Seulement les métiers accessibles</span><span class="sh">Accessibles</span><small>${ac}</small></button></div>`;
  const doms=dc.map((n,i)=>[i,n]).filter(x=>x[1]>0);
  const nf=st.rd.size;
  html+=`<details class="rf"${nf?' open':''}><summary>Filtrer par domaine${nf?` <span class="nf">${nf} domaine${nf>1?'s':''}</span>`:''}</summary><div class="rfin"><div class="chips">${doms.map(([i,n])=>`<button class="chip" data-rd="${i}" aria-pressed="${st.rd.has(i)}">${e(DATA.D[i])}<small>${n}</small></button>`).join('')}${nf?'<button class="link" data-rclear="1" style="margin-left:8px">Tous les domaines</button>':''}</div></div></details>`;
@@ -2786,7 +2813,7 @@ window.__TOP=15;
 window.__head=(n,pos)=>!n?'Aucun métier':pos&&n>window.__TOP?`Tes ${window.__TOP} métiers les plus proches`:`${n} métier${n>1?'s':''} pour toi`;
 window.__moreTxt=(n,shown)=>{const k=Math.min(window.__TOP,n-shown);return `Voir ${k} métier${k>1?'s':''} de plus (${n-shown} autre${n-shown>1?'s':''} en tout)`};
 // Pourcentage de correspondance affiché sur chaque fiche
-window.__pct=(s,pos)=>{const p=Math.round(s/pos*100),c=p>=75?'#5fc59e':p>=50?'#68c8f1':'#d5e1ec';return `<span class="pct" style="--pc:${c}" title="${s} de tes ${pos} choix"><span class="pbar"><i style="width:${p}%"></i></span><b>${p} %</b> de correspondance <small>(${s} sur ${pos})</small></span>`};
+window.__pct=(s,pos)=>{const p=Math.round(s/pos*100),c=p>=75?'#5fc59e':p>=50?'#68c8f1':'#d5e1ec';return `<span class="pct" style="--pc:${c}" title="${s} de tes ${pos} choix"><span class="pbar"><i style="width:${p}%"></i></span><b>${p} %</b> <span class="pw">de correspondance</span> <small>(${s} sur ${pos})</small></span>`};
 
 window.__A=(a,s,max)=>(a||[]).forEach(i=>{if(typeof i=='number'&&i>=0&&i<max)s.add(i)});
 // Codage compact des choix dans le lien : clé=éléments séparés par des points, rubriques séparées par ~ ; nombres en base 36, mots précédés de _
@@ -2798,7 +2825,7 @@ function adultes(DATA){
 const STEPS=[
  {k:'v',t:'J’aime…',q:'Qu’est-ce que tu aimes faire ?',p:'Tape un verbe ou un mot (soigner, réparer, enfants, voiture…) ou choisis dans les rubriques. Ce sont tes choix les plus importants : seuls les métiers liés à au moins un de ces choix ressortent. 5 choix au maximum.',src:DATA.V,search:true},
  {k:'c',t:'Comment',q:'Comment veux-tu travailler ?',p:'Pour chaque situation, dis si ça te plaît ou si tu préfères l’éviter. « Éviter » retire les métiers concernés. Tu n’es pas obligé de tout remplir : 5 « Ça me plaît » au maximum, les « Éviter » ne sont pas limités.',src:DATA.C},
- {k:'t',t:'Où',q:'Où aimerais-tu travailler ?',p:'Le type d’endroit ou d’employeur : un hôpital, un garage, une école, un magasin… 3 choix au maximum.',src:DATA.T,search:true},
+ {k:'t',t:'Où',q:'Où aimerais-tu travailler ?',p:'Choisis un type de lieu (hôpital, garage, école, magasin…) ou tape un mot pour un lieu précis. 3 choix au maximum.',src:DATA.T,search:true},
  {k:'s',t:'Qualités',q:'Quelles sont tes qualités ?',p:'Choisis les 3 qui te ressemblent le plus. Elles servent à classer tes métiers : à égalité, ceux qui demandent tes qualités passent devant.',src:DATA.S},
  {k:'d',t:'Domaines',q:'Un domaine t’attire ?',p:'Si tu veux rester dans un domaine (3 au maximum). Sinon, passe cette étape.',src:DATA.D}
 ];
@@ -2807,7 +2834,9 @@ const GENERIC=new Set(['Réaliser','Travailler','Mettre','Effectuer','Assurer','
 const COL=['#5fc59e','#a58cc4','#68c8f1','#f39008','#f58a8f','#b9c7d8','#8fd9bd','#c7b6e0','#a4dcf6','#f7b35c','#7ccfa9','#d7a6d9','#9cc7e8','#f9c784'];
 // couleur du texte choisie automatiquement selon la clarté du fond
 const inkOn=h=>{const n=parseInt(h.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (0.299*r+0.587*g+0.114*b)>150?'#14233a':'#ffffff'};
-const sel={v:new Set(),w:new Set(),s:new Set(),t:new Set(),d:new Set(),cy:new Set(),cn:new Set()};
+const sel={v:new Set(),w:new Set(),s:new Set(),t:new Set(),tf:new Set(),d:new Set(),cy:new Set(),cn:new Set()};
+// Types de lieux : les 622 lieux du Forem regroupés en 29 familles, elles-mêmes rangées en 7 rubriques
+const TFD={"G":[["Soins et aide aux personnes","#68c8f1"],["Enseignement, culture, loisirs","#a58cc4"],["Commerce et services","#f39008"],["Bureau et numérique","#9cc7e8"],["Industrie et technique","#f58a8f"],["Transport et nature","#5fc59e"],["Type d'employeur","#b9c7d8"]],"F":[["À domicile, chez des particuliers",0,[62,492,538,539,551,582]],["Hôpital, clinique, cabinet de soins",0,[93,94,95,96,99,101,103,105,128,142,145,146,151,153,157,159,186,346,348,351,415,416,419,430,431,432,433,434,435,445,450,453,495,496,506,539,550,551,555,556,598,599]],["Maison de repos, aide aux personnes",0,[3,44,46,122,123,131,140,150,200,208,210,245,334,347,374,375,449,479,521,525,537,538,545,549,552,553,554,559,582,598]],["Crèche, accueil d'enfants et de jeunes",0,[0,2,143,201,451,459,461,472,547,596]],["École, formation",1,[66,121,126,129,137,138,139,141,152,157,171,213,214,215,216,217,218,340,350,366,417,418,421,441,442,477,617,618]],["Spectacle, culture, médias",1,[5,17,20,21,24,25,33,38,40,45,68,69,89,114,127,154,160,168,176,188,221,222,242,342,366,367,411,426,452,462,465,466,467,468,471,473,499,510,529,536,578,579,580,592,597,600,601,602,603,604,610,616]],["Loisirs, sport, tourisme",1,[3,14,29,30,45,49,61,106,110,117,144,148,149,158,169,170,181,341,368,372,408,409,429,463,485,486,526,528,591,597,620]],["Magasin, commerce",2,[42,71,72,74,75,79,115,163,172,207,211,379,383,385,386,387,388,403,424,443,444,445,446,447,448,455,501,502,567,595,606,607]],["Restaurant, café, hôtel",2,[64,73,76,77,107,111,161,203,248,249,343,344,391,392,393,394,395,396,397,398,399,400,401,493,515,516,517,518,519,527,530,532,609,611,619]],["Coiffure, beauté, bien-être",2,[124,132,133,413,531,621]],["Nettoyage, blanchisserie, entretien",2,[70,279,280,509,548]],["Immobilier, logement",2,[32,478,590]],["Pompes funèbres, cimetière",2,[202,294,378]],["Bureau : banque, assurance, gestion",3,[18,82,83,88,90,92,97,100,102,104,108,109,125,134,177,312,339,353,354,476,481,482,498,540,542,543,545,571,572,573,575,576,577,581]],["Informatique, numérique, télécoms",3,[184,221,295,362,412,464,541,602]],["Communication, publicité, marketing",3,[19,22,23,26,27,39,86,87,438,474,578,579,601,604,608]],["Recherche, laboratoire, sciences",3,[157,326,352,420,430,436,437,475,480,594]],["Usine, industrie",4,[1,4,70,78,112,113,165,166,167,190,191,235,241,243,244,246,247,248,250,252,253,256,257,258,259,260,261,262,263,264,265,266,268,275,276,278,281,282,283,284,285,286,287,288,289,292,293,296,298,316,317,318,319,320,321,322,323,325,326,327,329,330,333,335,360,361,362,363,371,377,404,406,407,437,439,454,522,534,561]],["Atelier, artisanat",4,[50,51,52,53,54,55,56,57,58,59,60,77,78,194,195,237,297,376,520]],["Chantier, bâtiment, travaux publics",4,[80,81,85,91,98,116,118,254,258,261,269,271,272,319,406,412,511,557,560,569]],["Garage, automobile, réparation",4,[55,84,120,136,155,156,189,219,251,273,291,380]],["Environnement, déchets, eau, énergie",4,[119,182,204,290,405,514,523,563,574,585,593]],["Transport, logistique, entrepôt",5,[35,173,175,178,179,180,206,255,269,277,299,300,301,302,303,304,305,306,307,308,309,310,311,381,497,562,564,565,583,587,588]],["Aéroport, port, gare, navire",5,[15,16,34,41,65,66,92,174,175,180,181,185,209,239,270,302,303,304,305,306,307,308,343,401,483,564,565,566,568,589]],["Ferme, nature, animaux",5,[47,80,113,130,162,164,193,205,212,220,223,224,225,226,227,228,229,230,231,232,233,236,240,267,274,313,314,315,324,328,336,337,338,345,355,356,357,358,359,364,365,366,389,390,402,414,424,425,484,487,494,508,513,524,533]],["Entreprise (tous secteurs)",6,[234,238,331,369,370,384,500,584,605]],["Commune, administration, service public",6,[6,7,8,9,10,11,12,13,28,36,37,135,147,192,200,210,332,382,410,422,423,457,458,507,535,558,570]],["Police, armée, sécurité, justice",6,[7,31,63,67,183,185,187,196,197,198,199,349,427,428,456,488,489,490,491,503,504,505,512,544,546,586,612,613,614,615]],["Association, humanitaire, ONG",6,[43,44,45,46,47,48,49,373,440,460,469,470]]]};const TF=TFD.F;
 let step=0,shown=window.__TOP,q={},all={};
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const RX={};const rx=w=>RX[w]||(RX[w]=new RegExp('(^|[^a-z0-9])'+norm(w).trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
@@ -2824,25 +2853,25 @@ const NP=M.filter(m=>m.p).length,NA=M.filter(m=>m.a).length;
 const scWord=()=>({1:'qui recrute',2:'accessible',3:'qui recrute et accessible'})[SC()];
 function drawScope(){const el=document.getElementById('scope');if(!el)return;const s=SC();
  el.innerHTML=`<span class="lab">${step==0?'Avant de commencer (facultatif) : quels métiers veux-tu voir ?':'Métiers affichés :'}</span><span class="segs"><button class="seg" data-sc="0" aria-pressed="${s==0}">Tous les métiers<small>${M.length} métiers</small></button><button class="seg" data-sc="1" aria-pressed="${!!(s&1)}">Ceux qui recrutent<small>${NP} métiers en pénurie</small></button><button class="seg" data-sc="2" aria-pressed="${!!(s&2)}">Ceux qui sont accessibles<small>${NA} métiers</small></button></span>${s?`<span class="scnote">En gris : aucun métier ${scWord()} avec ce choix. Les nombres comptent seulement ces métiers.</span>`:''}`}
-M.forEach(m=>{m.V=new Set(m.v);m.S=new Set(m.s);m.T=new Set(m.t);m.K=new Set(m.k);m.N=norm(m.l+' '+m.e.concat(m.o).map(x=>x[0]).join(' '))});
+M.forEach(m=>{m.TF=new Set(TF.map((f,i)=>f[2].some(x=>m.t.includes(x))?i:-1).filter(i=>i>=0));m.V=new Set(m.v);m.S=new Set(m.s);m.T=new Set(m.t);m.K=new Set(m.k);m.N=norm(m.l+' '+m.e.concat(m.o).map(x=>x[0]).join(' '))});
 const stepsEl=document.getElementById('steps'),view=document.getElementById('view');
-const nsel=k=>k=='c'?sel.cy.size+sel.cn.size:k=='v'?sel.v.size+sel.w.size:sel[k].size;
+const nsel=k=>k=='c'?sel.cy.size+sel.cn.size:k=='v'?sel.v.size+sel.w.size:k=='t'?sel.t.size+sel.tf.size:sel[k].size;
 function picks(k){
  const P=[];
  if(!k||k=='v'){P.push(...[...sel.v].map(i=>['v',i,DATA.V[i]]),...[...sel.w].map(w=>['w',w,'« '+w+' »']))}
  if(!k||k=='c'){P.push(...[...sel.cy].map(i=>['cy',i,DATA.C[i]]),...[...sel.cn].map(i=>['cn',i,'Éviter : '+DATA.C[i]]))}
- if(!k||k=='t')P.push(...[...sel.t].map(i=>['t',i,DATA.T[i]]));
+ if(!k||k=='t')P.push(...[...sel.tf].map(i=>['tf',i,TF[i][0]]),...[...sel.t].map(i=>['t',i,DATA.T[i]]));
  if(!k||k=='s')P.push(...[...sel.s].map(i=>['s',i,DATA.S[i]]));
  if(!k||k=='d')P.push(...[...sel.d].map(i=>['d',i,DATA.D[i]]));
  return P.map(([kk,i,t])=>`<button class="pick${kk=='cn'?' no':''}" data-k="${kk}" data-i="${esc(i)}" aria-label="Retirer ${esc(t)}">${esc(t)}</button>`).join('');
 }
 // Les qualités ne font pas apparaître de métiers : elles départagent ceux qui ont le même score (sauf si on n'a choisi que des qualités)
-function score(m){let s=0;for(const i of sel.v)if(m.V.has(i))s++;for(const w of sel.w)if(rx(w).test(m.N))s++;for(const i of sel.t)if(m.T.has(i))s++;for(const i of sel.cy)if(m.K.has(i))s++;return s}
+function score(m){let s=0;for(const i of sel.v)if(m.V.has(i))s++;for(const w of sel.w)if(rx(w).test(m.N))s++;for(const i of sel.t)if(m.T.has(i))s++;for(const i of sel.tf)if(m.TF.has(i))s++;for(const i of sel.cy)if(m.K.has(i))s++;return s}
 // Étape 1 (verbes et mots) = critère clé : un métier doit correspondre à au moins un de ces choix
 function kscore(m){let s=0;for(const i of sel.v)if(m.V.has(i))s++;for(const w of sel.w)if(rx(w).test(m.N))s++;return s}
 function qscore(m){let s=0;for(const i of sel.s)if(m.S.has(i))s++;return s}
 function results(){
- const main=sel.v.size+sel.w.size+sel.t.size+sel.cy.size,onlyQ=!main&&sel.s.size>0,pos=onlyQ?sel.s.size:main;
+ const main=sel.v.size+sel.w.size+sel.t.size+sel.tf.size+sel.cy.size,onlyQ=!main&&sel.s.size>0,pos=onlyQ?sel.s.size:main;
  const r=[];
  for(const m of M){
   if(sel.d.size&&!sel.d.has(m.dm))continue;
@@ -2869,7 +2898,7 @@ function drawStep(){
  drawScope();drawList();drawMine();drawSteps();
 }
 function drawMine(){
- const s=STEPS[step],p=picks(s.k),mx=window.__LIM[s.k=='c'?'cy':s.k],n=s.k=='c'?sel.cy.size:s.k=='v'?sel.v.size+sel.w.size:sel[s.k].size;
+ const s=STEPS[step],p=picks(s.k),mx=window.__LIM[s.k=='c'?'cy':s.k],n=s.k=='c'?sel.cy.size:s.k=='v'?sel.v.size+sel.w.size:s.k=='t'?sel.t.size+sel.tf.size:sel[s.k].size;
  document.getElementById('mine').innerHTML=p?window.__mineLab(n,mx,s.k=='c'?'« Ça me plaît » : ':'')+p:`<span class="hint" style="margin:0">Aucun choix pour l’instant${mx?` (${mx} au maximum${s.k=='c'?' pour « Ça me plaît »':''})`:''}.</span>`;
  document.getElementById('next').textContent=step==4?'Voir mes métiers ▶':(nsel(s.k)?'Suivant ▶':'Passer ▶');
 }
@@ -2900,14 +2929,17 @@ function drawList(){
  // verbes et lieux
  let word='';
  if(s.k=='v'&&qq.length>=3){const hit=M.filter(m=>rx(qq).test(m.N)),n=hit.length,ns=hit.filter(inSc).length,wo=!ns&&!sel.w.has(raw);if(n)word=`<p class="sub">Ou cherche le mot dans toutes les activités :</p><div class="chips"><button class="chip word" data-w="${esc(raw)}" aria-pressed="${sel.w.has(raw)}"${wo?` disabled title="Aucun métier ${scWord()} avec ce mot"`:''}>Activités avec « ${esc(raw)} »<small>${ns}</small></button></div>`}
+ const ftile=i=>{const n=M.filter(m=>m.TF.has(i)&&inSc(m)).length,on=sel.tf.has(i),off=!!SC()&&!n&&!on;return `<button class="tile" data-tf="${i}" aria-pressed="${on}" style="border-left-color:${TFD.G[TF[i][1]][1]}"${off?` disabled title="Aucun métier ${scWord()} dans ce type de lieu"`:''}><span>${esc(TF[i][0])}</span><small>${n} métier${n>1?'s':''}</small></button>`};
+ if(s.k=='t'&&!qq){L.innerHTML=jump(TFD.G.map(([g],gi)=>['f'+gi,g]))+'<div class="secs">'+TFD.G.map(([g,col],gi)=>{const ids=TF.map((f,i)=>f[1]==gi?i:-1).filter(i=>i>=0);return sec('f'+gi,g,ids.length+' types',col,`<div class="tiles">${ids.map(ftile).join('')}</div>`)}).join('')+'</div>';return}
+ if(s.k=='t'&&qq){const fi=TF.map((f,i)=>norm(f[0]).includes(qq)?i:-1).filter(i=>i>=0);if(fi.length)word=`<p class="sub">Types de lieux :</p><div class="tiles">${fi.map(ftile).join('')}</div>`}
  if(qq){
   idx=idx.filter(i=>norm(s.src[i]).includes(qq)).sort((a,b)=>ord(a,b)||z[b]-z[a]||c[b]-c[a]);
-  L.innerHTML=(idx.length?`<p class="sub">${s.k=='v'?'Verbes trouvés':'Lieux trouvés'} (${idx.length}) :</p><div class="chips">${idx.slice(0,80).map(chip).join('')}</div>`:(word?'':'<p class="hint">Rien trouvé. Essaie un autre mot.</p>'))+word;
+  L.innerHTML=(s.k=='t'?word:'')+(idx.length?`<p class="sub">${s.k=='v'?'Verbes trouvés':'Lieux précis trouvés'} (${idx.length}) :</p><div class="chips">${idx.slice(0,80).map(chip).join('')}</div>`:(word?'':'<p class="hint">Rien trouvé. Essaie un autre mot.</p>'))+(s.k=='t'?'':word);
   return;
  }
- const dom=s.k=='v'?DOMV:DOMT,TOP=s.k=='v'?12:10;
+ const dom=s.k=='v'?DOMV:DOMT,TOP=s.k=='v'?6:10;
  const CC=s.k=='v'?CV:CT;const secs=DATA.D.map((d,di)=>[di,d,idx.filter(i=>dom[i]==di&&!(s.k=='v'&&GENERIC.has(s.src[i]))).sort((a,b)=>ord(a,b)||CC[b][di]-CC[a][di]||c[b]-c[a])]).filter(x=>x[2].length);
- if(s.k=='v'){const g=idx.filter(i=>GENERIC.has(s.src[i])).sort((a,b)=>c[b]-c[a]);g.sort(ord);if(g.length)secs.push([99,'Verbes plus généraux',g])}
+ // les verbes trop généraux (réaliser, effectuer…) ne sont plus proposés dans les rubriques : on les trouve encore par la recherche
  L.innerHTML=`<p class="sub">${s.k=='v'?'Tous les verbes, classés selon le domaine où ils reviennent le plus':'Tous les lieux, classés selon le domaine où ils reviennent le plus'} :</p>`+jump(secs.map(([di,d])=>['d'+di,di==99?'Plus généraux':d.split(',')[0]]))+'<div class="secs">'+secs.map(([di,d,items])=>{
   const key=s.k+di,open=exp[key],shownItems=open?items:items.slice(0,TOP);
   const keep=items.filter(i=>sel[s.k].has(i)&&!shownItems.includes(i));
@@ -2915,7 +2947,7 @@ function drawList(){
  }).join('')+'</div>';
 }
 function card(s,m,pos,open){
- const hit=[...[...sel.w].filter(w=>rx(w).test(m.N)).map(w=>'« '+w+' »'),...m.v.filter(i=>sel.v.has(i)).map(i=>DATA.V[i]),...m.k.filter(i=>sel.cy.has(i)).map(i=>DATA.C[i]),...m.t.filter(i=>sel.t.has(i)).map(i=>DATA.T[i]),...m.s.filter(i=>sel.s.has(i)).map(i=>DATA.S[i])];
+ const hit=[...[...sel.w].filter(w=>rx(w).test(m.N)).map(w=>'« '+w+' »'),...m.v.filter(i=>sel.v.has(i)).map(i=>DATA.V[i]),...m.k.filter(i=>sel.cy.has(i)).map(i=>DATA.C[i]),...[...sel.tf].filter(i=>m.TF.has(i)).map(i=>TF[i][0]),...m.t.filter(i=>sel.t.has(i)).map(i=>DATA.T[i]),...m.s.filter(i=>sel.s.has(i)).map(i=>DATA.S[i])];
  const comp=([c,vi])=>{const w=c.split(' ')[0];if(vi>=0&&sel.v.has(vi))return `<b>${esc(w)}</b>${esc(c.slice(w.length))}`;for(const x of sel.w){const mm=[...c].map(ch=>norm(ch)).join('').match(rx(x));const k=mm?mm.index+mm[1].length:-1;if(k>=0)return esc(c.slice(0,k))+'<b>'+esc(c.slice(k,k+x.length))+'</b>'+esc(c.slice(k+x.length))}return esc(c)};
  return `<article class="card" style="border-left-color:${COL[m.dm]}"><h3>${esc(m.l)}</h3>
  <div class="meta"><span>${esc(DATA.D[m.dm])}</span>${m.p?'<span class="badge">Métier en pénurie</span>':''}${m.a?'<span class="badge acc">Métier accessible</span>':''}${pos?window.__pct(s,pos):''}</div>
@@ -2958,17 +2990,18 @@ view.addEventListener('click',e=>{
  const ex=e.target.closest('[data-exp]');if(ex){exp[ex.dataset.exp]=!exp[ex.dataset.exp];drawList();return}
  const o=e.target.closest('[data-open]');if(o){const c=o.dataset.open;opened.has(c)?opened.delete(c):opened.add(c);drawCards();return}
  const pk=e.target.closest('.pick');if(pk){const k=pk.dataset.k;sel[k].delete(k=='w'?pk.dataset.i:+pk.dataset.i);changed();return}
+ const bf=e.target.closest('[data-tf]');if(bf&&!bf.disabled){const i=+bf.dataset.tf;if(sel.tf.has(i))sel.tf.delete(i);else{if(window.__full(sel.t.size+sel.tf.size,window.__LIM.t))return;sel.tf.add(i)}changed();return}
  const bw=e.target.closest('[data-w]');if(bw&&!bw.disabled){const w=bw.dataset.w;if(sel.w.has(w))sel.w.delete(w);else{if(window.__full(sel.v.size+sel.w.size,window.__LIM.v))return;sel.w.add(w)}changed();return}
  const b=e.target.closest('button[data-i]');if(!b||b.disabled)return;const i=+b.dataset.i,k=STEPS[step].k;
  if(k=='c'){const y=b.classList.contains('y'),A=y?sel.cy:sel.cn,O=y?sel.cn:sel.cy;if(A.has(i))A.delete(i);else{if(y&&window.__full(sel.cy.size,window.__LIM.cy))return;A.add(i);O.delete(i)}}
- else if(sel[k].has(i))sel[k].delete(i);else{if(window.__full(k=='v'?sel.v.size+sel.w.size:sel[k].size,window.__LIM[k]))return;sel[k].add(i)}
+ else if(sel[k].has(i))sel[k].delete(i);else{if(window.__full(k=='v'?sel.v.size+sel.w.size:k=='t'?sel.t.size+sel.tf.size:sel[k].size,window.__LIM[k]))return;sel[k].add(i)}
  changed();
 });
 
 window.__state={v:'affiner',
- get:()=>({v:[...sel.v],w:[...sel.w],s:[...sel.s],t:[...sel.t],d:[...sel.d],y:[...sel.cy],n:[...sel.cn],k:RST.minK,rd:[...RST.rd],rp:RST.rp?1:0,ra:RST.ra?1:0,f:[...fav].map(c=>MI.get(c)).filter(x=>x!=null)}),
- set:o=>{const A=window.__A;A(o.v,sel.v,DATA.V.length);(o.w||[]).forEach(x=>{if(typeof x=='string'&&x.length<60)sel.w.add(x)});A(o.s,sel.s,DATA.S.length);A(o.t,sel.t,DATA.T.length);A(o.d,sel.d,DATA.D.length);A(o.y,sel.cy,DATA.C.length);A(o.n,sel.cn,DATA.C.length);RST.minK=typeof o.k=='number'?o.k:null;A(o.rd,RST.rd,DATA.D.length);RST.rp=!!o.rp;RST.ra=!!o.ra;(o.f||[]).forEach(i=>{if(typeof i=='number'&&M[i])fav.add(M[i].c)});go(5)},
- labels:()=>[...[...sel.v].map(i=>DATA.V[i]),...[...sel.w].map(w=>'« '+w+' »'),...[...sel.cy].map(i=>DATA.C[i]),...[...sel.cn].map(i=>'Éviter : '+DATA.C[i]),...[...sel.t].map(i=>DATA.T[i]),...[...sel.s].map(i=>DATA.S[i]),...[...sel.d].map(i=>DATA.D[i])],
+ get:()=>({v:[...sel.v],w:[...sel.w],s:[...sel.s],t:[...sel.t],tf:[...sel.tf],d:[...sel.d],y:[...sel.cy],n:[...sel.cn],k:RST.minK,rd:[...RST.rd],rp:RST.rp?1:0,ra:RST.ra?1:0,f:[...fav].map(c=>MI.get(c)).filter(x=>x!=null)}),
+ set:o=>{const A=window.__A;A(o.v,sel.v,DATA.V.length);(o.w||[]).forEach(x=>{if(typeof x=='string'&&x.length<60)sel.w.add(x)});A(o.s,sel.s,DATA.S.length);A(o.t,sel.t,DATA.T.length);A(o.tf,sel.tf,TF.length);A(o.d,sel.d,DATA.D.length);A(o.y,sel.cy,DATA.C.length);A(o.n,sel.cn,DATA.C.length);RST.minK=typeof o.k=='number'?o.k:null;A(o.rd,RST.rd,DATA.D.length);RST.rp=!!o.rp;RST.ra=!!o.ra;(o.f||[]).forEach(i=>{if(typeof i=='number'&&M[i])fav.add(M[i].c)});go(5)},
+ labels:()=>[...[...sel.v].map(i=>DATA.V[i]),...[...sel.w].map(w=>'« '+w+' »'),...[...sel.cy].map(i=>DATA.C[i]),...[...sel.cn].map(i=>'Éviter : '+DATA.C[i]),...[...sel.tf].map(i=>TF[i][0]),...[...sel.t].map(i=>DATA.T[i]),...[...sel.s].map(i=>DATA.S[i]),...[...sel.d].map(i=>DATA.D[i])],
  final:()=>finalList(),
  favs:()=>M.filter(m=>fav.has(m.c))};
 go(0);
@@ -3193,6 +3226,12 @@ function start(v){
  }
 }
 
+// Mode clair / sombre : suit le téléphone ou l'ordinateur par défaut, puis le choix de la personne (gardé sur cet appareil)
+{const B=document.getElementById('theme'),R=document.documentElement,mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+ const dark=()=>R.dataset.theme?R.dataset.theme==='dark':!!(mq&&mq.matches);
+ const draw=()=>{const d=dark();B.textContent=d?'☀ Mode clair':'☾ Mode sombre';B.setAttribute('aria-label',d?'Passer en mode clair':'Passer en mode sombre')};
+ B.addEventListener('click',()=>{const t=dark()?'light':'dark';R.dataset.theme=t;try{localStorage.setItem('vmmi-theme',t)}catch(e){}draw()});
+ if(mq&&mq.addEventListener)mq.addEventListener('change',draw);draw()}
 // Aide
 {const H=document.getElementById('help'),op=document.getElementById('help-open'),cl=document.getElementById('help-close');let last=null;
  const show=()=>{last=document.activeElement;H.hidden=false;document.body.style.overflow='hidden';cl.focus()};
