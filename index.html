@@ -228,11 +228,14 @@ footer{max-width:960px;margin:0 auto;padding:0 max(4vw,16px) 32px;color:var(--so
 .kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:12px}
 .kbox{background:var(--panel);border-radius:16px;padding:16px}
 .kbox h3{margin:0 0 10px;font-weight:900;font-size:18px}
+.kbtns{display:flex;flex-wrap:wrap;gap:8px}
 .kqr{background:#fff;border-radius:12px;padding:12px;display:inline-block;min-width:244px;min-height:244px;max-width:100%}
 .kqr svg{max-width:100%;height:auto}
 .kqr img,.kqr canvas{display:block}
 #print-area{display:none}
 @media print{
+ :root,:root[data-theme]{color-scheme:light!important}
+ html,body{background:#fff!important;color:#000!important}
  body>*:not(#print-area){display:none!important}
  #print-area{display:block!important;color:#000;font:12pt/1.4 Montserrat,Arial,sans-serif}
  #print-area h1{font-size:22pt;margin:0;text-transform:uppercase;color:#14233a}
@@ -439,8 +442,9 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 <p class="hint">Tu pourras retrouver exactement cette recherche plus tard, avec tes choix et tes métiers. Rien de personnel n’est enregistré : le lien contient seulement tes choix.</p>
 <div class="kgrid">
 <div class="kbox"><h3>1. Avec ton téléphone</h3><div id="keep-qr" class="kqr"></div><p class="hint" style="margin:8px 0 0">Ouvre l’appareil photo de ton téléphone et vise ce code.</p></div>
-<div class="kbox"><h3>2. Avec un lien</h3><input id="keep-link" class="search" readonly aria-label="Lien de ta recherche"><button class="btn solid" id="keep-copy">Copier le lien</button><p class="hint" style="margin:8px 0 0">Envoie-le par mail ou par message, ou donne-le à ton conseiller.</p>
-<h3 style="margin-top:18px">3. Sur papier</h3><button class="btn" id="keep-print">Imprimer ou enregistrer en PDF</button><p class="hint" style="margin:8px 0 0">Une feuille avec tes choix, tes métiers et le QR code.</p></div>
+<div class="kbox"><h3>2. Avec un lien</h3><input id="keep-link" class="search" readonly aria-label="Lien de ta recherche"><button class="btn solid" id="keep-copy">Copier le lien</button><p class="hint" style="margin:8px 0 0">Envoie-le par message, ou donne-le à ton conseiller.</p>
+<h3 style="margin-top:18px">3. Par mail</h3><input id="keep-to" class="search" type="email" inputmode="email" autocomplete="email" placeholder="Adresse mail (facultatif)" aria-label="Adresse mail à qui envoyer"><button class="btn solid" id="keep-mail">Préparer le mail</button><p class="hint" style="margin:8px 0 0">Le mail contient le lien de ta recherche, avec le PDF (tes choix, tes métiers et le QR code) en pièce jointe.</p></div>
+<div class="kbox"><h3>4. En PDF ou sur papier</h3><div class="kbtns"><button class="btn solid" id="keep-pdf">Télécharger le PDF</button><button class="btn" id="keep-print">Imprimer</button></div><p class="hint" style="margin:8px 0 0">Une feuille avec tes choix, tes métiers et le QR code, toujours sur fond blanc.</p></div>
 </div>
 <p class="hnote" id="keep-msg" role="status"></p>
 </div></div>
@@ -3243,15 +3247,74 @@ function start(v){
 // Garder mes résultats : QR code, lien, impression
 {const K=document.getElementById('keep-dlg'),cl=document.getElementById('keep-close'),lk=document.getElementById('keep-link'),qr=document.getElementById('keep-qr'),msg=document.getElementById('keep-msg');let last=null,qrLib=null;
  const e0=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const BASE=/\.github\.io$/i.test(location.hostname)?location.origin+location.pathname:'https://drcndn.github.io/vers-mon-metier-ideal/';
+ const BASE=/\.github\.io$/i.test(location.hostname)?location.origin+location.pathname:'https://cdmetierscharleroi.github.io/vers-mon-metier-ideal/';
  const link=()=>{const S=window.__state;return BASE+'#'+S.v+'/'+window.__enc(S.get())};
  const drawQR=async(el,txt,size)=>{el.innerHTML='';try{const q=qrcode(0,'M');q.addData(unescape(encodeURIComponent(txt)),'Byte');q.make();const n=q.getModuleCount(),px=(n+8)*Math.max(3,Math.ceil(size/(n+8)));el.innerHTML=q.createSvgTag({cellSize:4,margin:16,scalable:true});const s=el.querySelector('svg');if(s){s.setAttribute('width',px);s.setAttribute('height',px);s.setAttribute('shape-rendering','crispEdges');s.setAttribute('role','img');s.setAttribute('aria-label','QR code de ta recherche')}return true}catch(x){el.innerHTML='<p class="hint">Le QR code n’a pas pu être créé. Utilise le lien ci-dessous.</p>';return false}};
- const open=()=>{if(!window.__state)return;last=document.activeElement;const L=link();lk.value=L;msg.textContent='';K.hidden=false;document.body.style.overflow='hidden';drawQR(qr,L,220);cl.focus()};
+ const open=()=>{if(!window.__state)return;last=document.activeElement;const L=link();lk.value=L;msg.textContent='';K.hidden=false;document.body.style.overflow='hidden';drawQR(qr,L,220);pdfP=makePdf().catch(()=>null);cl.focus()};
  const hide=()=>{K.hidden=true;document.body.style.overflow='';try{last&&last.focus()}catch(x){}};
  document.addEventListener('click',e=>{if(e.target.closest('#keep'))open()});
  cl.addEventListener('click',hide);K.addEventListener('click',e=>{if(e.target===K)hide()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!K.hidden)hide()});
  document.getElementById('keep-copy').addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(lk.value);ok=true}catch(x){try{lk.select();ok=document.execCommand('copy')}catch(y){}}msg.textContent=ok?'Lien copié. Colle-le dans un mail ou un message avec Ctrl + V.':'Sélectionne le lien et copie-le avec Ctrl + C.'});
+ // ---- PDF généré dans le navigateur (toujours noir sur blanc, quel que soit le mode clair/sombre)
+ let jsLib=null,pdfP=null;
+ const loadPdf=()=>jsLib||(jsLib=new Promise((ok,ko)=>{if(window.jspdf)return ok(window.jspdf);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=()=>window.jspdf?ok(window.jspdf):(jsLib=null,ko());sc.onerror=()=>{jsLib=null;ko()};document.head.appendChild(sc)}));
+ const qrPng=(txt,px)=>{const q=qrcode(0,'M');q.addData(unescape(encodeURIComponent(txt)),'Byte');q.make();const n=q.getModuleCount(),mg=4,c=Math.max(2,Math.ceil(px/(n+2*mg))),cv=document.createElement('canvas');cv.width=cv.height=(n+2*mg)*c;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect((k+mg)*c,(r+mg)*c,c,c);return cv.toDataURL('image/png')};
+ const tx=s=>String(s).replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/œ/g,'oe').replace(/Œ/g,'OE').replace(/[^\u0000-ÿ]/g,'');
+ const FURL=u=>'https://www.leforem.be/infos-metiers/metiers/'+u+'.html';
+ const SUBJ='Mes pistes métiers - Vers mon métier idéal';
+ async function makePdf(){
+  const {jsPDF}=await loadPdf();const S=window.__state,F=S.final(),L=link(),d=new Date(),FAV=S.favs?S.favs():[],top=F.list.slice(0,window.__TOP);
+  const doc=new jsPDF({unit:'mm',format:'a4',compress:true}),W=210,H=297,M=15;let y;
+  const navy=[20,35,58],grey=[85,85,85],blue=[26,79,156];
+  const col=c=>doc.setTextColor(c[0],c[1],c[2]);
+  const need=h=>{if(y+h>H-18){doc.addPage();y=20}};
+  const h2=t=>{need(14);doc.setFont('helvetica','bold');doc.setFontSize(13);col(navy);doc.text(tx(t),M,y);y+=2;doc.setDrawColor(104,200,241);doc.setLineWidth(.6);doc.line(M,y,W-M,y);y+=6};
+  // bandeau
+  doc.setFillColor(20,35,58);doc.rect(0,0,W,28,'F');doc.setFont('helvetica','bold');doc.setFontSize(19);doc.setTextColor(104,200,241);doc.text(tx('VERS MON MÉTIER IDÉAL'),M,14);
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(255,255,255);doc.text(tx(`Cité des Métiers de Charleroi · ${S.v=='decouvrir'?'Je découvre les métiers':"J'affine mon projet"} · ${d.toLocaleDateString('fr-BE')}`),M,22);
+  // QR à droite, choix à gauche
+  y=38;const qs=44,qx=W-M-qs;doc.addImage(qrPng(L,440),'PNG',qx,y-4,qs,qs);doc.setFontSize(8);col(grey);doc.text(doc.splitTextToSize(tx('Scanne ce code avec ton téléphone pour retrouver ta recherche.'),qs),qx,y+qs+1);
+  doc.setFont('helvetica','bold');doc.setFontSize(13);col(navy);doc.text('Mes choix',M,y);y+=7;doc.setFont('helvetica','normal');doc.setFontSize(10);col([0,0,0]);
+  const lw=qx-M-8,lab=S.labels();
+  if(!lab.length){doc.text('Aucun choix.',M,y);y+=6}
+  lab.forEach(t=>{const ls=doc.splitTextToSize(tx(t),lw-5);doc.text('-',M,y);doc.text(ls,M+4,y);y+=ls.length*4.6+1});
+  if(F.pos>=2){y+=1;col(grey);doc.setFontSize(9);doc.text(tx('Réglage : '+(F.k>=F.pos?'tous mes choix en même temps':'au moins un de mes choix')+'.'),M,y);y+=5}
+  y=Math.max(y,38+qs+10)+4;
+  const row=(s,m)=>{const nm=doc.splitTextToSize(tx(m.l),W-2*M-20);need(nm.length*5+11);
+   doc.setFont('helvetica','bold');doc.setFontSize(10.5);col(navy);if(F.pos)doc.text(Math.round(s/F.pos*100)+' %',M,y);
+   nm.forEach((t,i)=>{doc.text(t,M+18,y+i*5);if(m.u)doc.link(M+18,y+i*5-3.8,doc.getTextWidth(t),4.8,{url:FURL(m.u)})});y+=nm.length*5;
+   doc.setFont('helvetica','normal');doc.setFontSize(8.5);col(grey);doc.text(tx(DATA.D[m.dm]+(m.p?' · en pénurie':'')+(m.a?' · accessible':'')),M+18,y);y+=4;
+   if(m.u){col(blue);doc.textWithLink(FURL(m.u),M+18,y,{url:FURL(m.u)});y+=2.5}
+   doc.setDrawColor(220,220,220);doc.setLineWidth(.2);doc.line(M,y,W-M,y);y+=5};
+  if(FAV.length){h2(`Mes métiers favoris (${FAV.length})`);FAV.forEach(m=>{const x=F.list.find(z=>z[1]===m);row(x?x[0]:0,m)});y+=3}
+  h2(F.pos&&F.list.length>top.length?`Mes ${top.length} métiers les plus proches (sur ${F.list.length})`:`Mes métiers (${F.list.length})`);
+  if(!top.length){doc.setFontSize(10);col([0,0,0]);doc.text('Aucun métier avec ces réglages.',M,y);y+=6}
+  top.forEach(([s,m])=>row(s,m));
+  // lien + source
+  need(22);y+=2;doc.setFont('helvetica','bold');doc.setFontSize(9);col(navy);doc.text('Lien pour retrouver ta recherche :',M,y);y+=4.5;doc.setFont('helvetica','normal');doc.setFontSize(7.5);col(blue);
+  doc.splitTextToSize(L,W-2*M).forEach(t=>{need(4);doc.text(t,M,y);doc.link(M,y-3,doc.getTextWidth(t),3.8,{url:L});y+=3.6});
+  y+=3;doc.setFontSize(8.5);col(grey);doc.text(tx('Source : Le Forem, Infos Métiers. Vérifie toujours la fiche complète du métier.'),M,y);
+  const np=doc.getNumberOfPages();for(let i=1;i<=np;i++){doc.setPage(i);doc.setFontSize(8);col(grey);doc.text(tx(`Vers mon métier idéal · Cité des Métiers de Charleroi · page ${i}/${np}`),W/2,H-8,{align:'center'})}
+  return doc.output('blob');
+ }
+ const PDFNAME='Vers-mon-metier-ideal.pdf';
+ const dl=blob=>{const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=PDFNAME;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+ const getPdf=async()=>{msg.textContent='Préparation du PDF…';let b=pdfP?await pdfP:null;if(!b){try{b=await makePdf()}catch(x){b=null}}return b};
+ document.getElementById('keep-pdf').addEventListener('click',async()=>{const b=await getPdf();if(b){dl(b);msg.textContent=`Le PDF « ${PDFNAME} » est enregistré dans tes téléchargements.`}else msg.textContent='Le PDF n’a pas pu être créé (pas de connexion ?). Utilise « Imprimer » puis « Enregistrer en PDF ».'});
+ document.getElementById('keep-mail').addEventListener('click',async()=>{
+  const S=window.__state,L=link(),FAV=S.favs?S.favs():[],to=(document.getElementById('keep-to').value||'').trim();
+  const body=`Bonjour,\n\nVoici ma recherche sur « Vers mon métier idéal » (Cité des Métiers de Charleroi).\n\nPour la retrouver, il suffit d’ouvrir ce lien :\n${L}\n${FAV.length?`\nMes métiers favoris :\n${FAV.map(m=>'- '+m.l).join('\n')}\n`:''}\nLe PDF joint reprend mes choix, mes métiers et le QR code.\n`;
+  const b=await getPdf(),file=b&&typeof File=='function'?new File([b],PDFNAME,{type:'application/pdf'}):null;
+  // téléphone / tablette : la feuille de partage joint vraiment le PDF au mail
+  const touch=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+  if(file&&touch&&navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({title:SUBJ,text:body,files:[file]});msg.textContent='C’est envoyé vers l’application choisie.';return}catch(x){if(x&&x.name==='AbortError'){msg.textContent='';return}}}
+  // ordinateur : le PDF est téléchargé, le logiciel de mail s’ouvre avec le lien
+  if(b)dl(b);
+  const a=document.createElement('a');a.href='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(SUBJ)+'&body='+encodeURIComponent(b?body:body.replace('Le PDF joint reprend mes choix, mes métiers et le QR code.\n','')); document.body.appendChild(a);a.click();a.remove();
+  msg.textContent=b?`Ton logiciel de mail va s’ouvrir avec le lien. Le PDF « ${PDFNAME} » vient d’être téléchargé : ajoute-le au mail comme pièce jointe (trombone). Si aucun mail ne s’ouvre, copie le lien ci-dessus.`:'Ton logiciel de mail va s’ouvrir avec le lien (le PDF n’a pas pu être créé). Si aucun mail ne s’ouvre, copie le lien ci-dessus.';
+ });
  document.getElementById('keep-print').addEventListener('click',async()=>{
   const S=window.__state,F=S.final(),L=link(),P=document.getElementById('print-area'),d=new Date();
   const top=F.list.slice(0,window.__TOP),FAV=S.favs?S.favs():[];const FURL=u=>'https://www.leforem.be/infos-metiers/metiers/'+u+'.html';
