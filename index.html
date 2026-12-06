@@ -22,6 +22,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+html{overflow-anchor:none}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
 .top{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:clamp(20px,3vw,34px) max(4vw,16px) 0}
@@ -373,7 +374,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 <li><b>Parcours « Je découvre »</b> : chaque mot simple est relié aux données du Forem. Les envies correspondent à des familles de métiers officielles (par exemple « M’occuper des animaux » = famille A15 Soins aux animaux, plus l’élevage), les questions aux conditions d’exercice des fiches, et les phrases « Je suis… » aux softskills.</li>
 </ul>
 <h3>Comment le pourcentage est calculé</h3>
-<p>Nombre de choix positifs que le métier remplit, divisé par le nombre total de choix positifs. Les qualités ne comptent pas dans ce calcul et n’ajoutent pas de métiers : elles départagent les métiers à égalité (sauf si on n’a choisi que des qualités). Les 15 métiers les plus proches s’affichent d’abord. Les réponses « Éviter » ne comptent pas dans le pourcentage : elles retirent les métiers concernés. Couleurs : vert de 75 à 100 %, bleu de 50 à 74 %, gris en dessous. Les métiers sont classés du plus haut au plus bas pourcentage.</p>
+<p>Nombre de choix positifs que le métier remplit, divisé par le nombre total de choix positifs. Les choix de l’étape 1 (« J’aime… ») sont obligatoires : un métier n’apparaît que s’il correspond à au moins un d’entre eux ; les étapes suivantes servent ensuite à classer ces métiers. Les qualités ne comptent pas dans ce calcul et n’ajoutent pas de métiers : elles départagent les métiers à égalité (sauf si on n’a choisi que des qualités). Les 15 métiers les plus proches s’affichent d’abord. Les réponses « Éviter » ne comptent pas dans le pourcentage : elles retirent les métiers concernés. Couleurs : vert de 75 à 100 %, bleu de 50 à 74 %, gris en dessous. Les métiers sont classés du plus haut au plus bas pourcentage.</p>
 <h3>Régler la liste des résultats</h3>
 <ul>
 <li><b>« Afficher les métiers avec »</b> : « Au moins un de mes choix » (par défaut, classés par pourcentage) ou « Tous mes choix en même temps ». Pour ajuster plus finement, il suffit de retirer un choix en cliquant dessus.</li>
@@ -2768,7 +2769,9 @@ window.__bar=p=>{if(!p)return '<span class="hint" style="margin:0">Tu n’as rie
  return `<button class="ptog" data-tp="1" aria-expanded="${o}">${o?'Masquer mes choix':'Afficher mes choix'}<small>${n}</small></button>${o?p:''}`};
 // En-tête des résultats qui reste en haut de l'écran ; en descendant, il se resserre (les réglages s'ouvrent avec « Réglages »)
 window.addEventListener('scroll',()=>{const r=document.getElementById('rstick');if(!r)return;const y=window.scrollY,top=document.getElementById('view').offsetTop,c=r.classList.contains('compact');
- if(!c&&y>top+20)r.classList.add('compact');else if(c&&y<top-20){r.classList.remove('compact','open');document.getElementById('rset').setAttribute('aria-expanded','false')}
+ const sp=document.getElementById('rspace');
+ // un espace remplace la hauteur gagnée : la page ne saute pas quand l'en-tête se resserre
+ if(!c&&y>top+20){const h0=r.offsetHeight;r.classList.add('compact');sp.style.height=Math.max(0,h0-r.offsetHeight)+'px'}else if(c&&y<top-20){sp.style.height='0';r.classList.remove('compact','open');document.getElementById('rset').setAttribute('aria-expanded','false')}
  r.classList.toggle('stuck',y>top+8)},{passive:true});
 document.addEventListener('click',e=>{const b=e.target.closest('#rset');if(!b)return;const r=document.getElementById('rstick'),o=r.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Réglages ▴':'Réglages ▾'});
 // Nombre maximum de choix par étape (les « Éviter » ne sont pas limités)
@@ -2793,7 +2796,7 @@ window.__dec=s=>{if(/^ey/.test(s)){s=s.replace(/-/g,'+').replace(/_/g,'/');while
 function adultes(DATA){
 
 const STEPS=[
- {k:'v',t:'J’aime…',q:'Qu’est-ce que tu aimes faire ?',p:'Tape un verbe ou un mot (soigner, réparer, enfants, voiture…) ou choisis dans les rubriques. Garde l’essentiel : 5 choix au maximum.',src:DATA.V,search:true},
+ {k:'v',t:'J’aime…',q:'Qu’est-ce que tu aimes faire ?',p:'Tape un verbe ou un mot (soigner, réparer, enfants, voiture…) ou choisis dans les rubriques. Ce sont tes choix les plus importants : seuls les métiers liés à au moins un de ces choix ressortent. 5 choix au maximum.',src:DATA.V,search:true},
  {k:'c',t:'Comment',q:'Comment veux-tu travailler ?',p:'Pour chaque situation, dis si ça te plaît ou si tu préfères l’éviter. « Éviter » retire les métiers concernés. Tu n’es pas obligé de tout remplir : 5 « Ça me plaît » au maximum, les « Éviter » ne sont pas limités.',src:DATA.C},
  {k:'t',t:'Où',q:'Où aimerais-tu travailler ?',p:'Le type d’endroit ou d’employeur : un hôpital, un garage, une école, un magasin… 3 choix au maximum.',src:DATA.T,search:true},
  {k:'s',t:'Qualités',q:'Quelles sont tes qualités ?',p:'Choisis les 3 qui te ressemblent le plus. Elles servent à classer tes métiers : à égalité, ceux qui demandent tes qualités passent devant.',src:DATA.S},
@@ -2835,6 +2838,8 @@ function picks(k){
 }
 // Les qualités ne font pas apparaître de métiers : elles départagent ceux qui ont le même score (sauf si on n'a choisi que des qualités)
 function score(m){let s=0;for(const i of sel.v)if(m.V.has(i))s++;for(const w of sel.w)if(rx(w).test(m.N))s++;for(const i of sel.t)if(m.T.has(i))s++;for(const i of sel.cy)if(m.K.has(i))s++;return s}
+// Étape 1 (verbes et mots) = critère clé : un métier doit correspondre à au moins un de ces choix
+function kscore(m){let s=0;for(const i of sel.v)if(m.V.has(i))s++;for(const w of sel.w)if(rx(w).test(m.N))s++;return s}
 function qscore(m){let s=0;for(const i of sel.s)if(m.S.has(i))s++;return s}
 function results(){
  const main=sel.v.size+sel.w.size+sel.t.size+sel.cy.size,onlyQ=!main&&sel.s.size>0,pos=onlyQ?sel.s.size:main;
@@ -2842,6 +2847,7 @@ function results(){
  for(const m of M){
   if(sel.d.size&&!sel.d.has(m.dm))continue;
   let bad=false;for(const i of sel.cn)if(m.K.has(i)){bad=true;break}if(bad)continue;
+  if((sel.v.size||sel.w.size)&&!kscore(m))continue;
   const qs=qscore(m),s=onlyQ?qs:score(m);if(pos&&!s)continue;r.push([s,m,qs]);
  }
  r.sort((a,b)=>b[0]-a[0]||b[2]-a[2]||b[1].p-a[1].p||a[1].l.localeCompare(b[1].l,'fr'));
@@ -2921,7 +2927,7 @@ function card(s,m,pos,open){
 const opened=new Set(),fav=new Set();let favOnly=false;const RST={minK:null,rd:new Set(),rp:false,ra:false};const finalList=()=>{const [b,pos]=results();return Object.assign(window.__refine(b,pos,RST,DATA),{pos})};
 function drawResults(){
  view.innerHTML=`<div class="rstick" id="rstick"><div class="reshead"><h2 id="rt"></h2><span class="btns"><button class="btn go" id="keep">Garder mes résultats</button><button class="btn" data-go="back">◀ Modifier mes choix</button><button class="btn" id="reset">Recommencer</button><button class="btn rset" id="rset" aria-expanded="false">Réglages ▾</button></span></div>
- <div class="bar" id="bar"></div><div class="favbar" id="favbar"></div><div class="mode" id="mode" role="group" aria-label="Quels métiers afficher ?"></div></div>
+ <div class="bar" id="bar"></div><div class="favbar" id="favbar"></div><div class="mode" id="mode" role="group" aria-label="Quels métiers afficher ?"></div></div><div id="rspace" aria-hidden="true"></div>
  <div class="cards" id="cards"></div><button class="btn more" id="more" hidden>Voir plus de métiers</button>`;
  drawCards();
 }
@@ -3054,7 +3060,7 @@ const COL=['#5fc59e','#a58cc4','#68c8f1','#f39008','#f58a8f','#b9c7d8','#8fd9bd'
 const inkOn=h=>{const n=parseInt(h.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (0.299*r+0.587*g+0.114*b)>150?'#14233a':'#ffffff'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const STEPS=[
- {k:'e',t:'J’aime…',q:'Qu’est-ce que tu aimes ?',p:'Choisis jusqu’à 5 envies : celles qui te plaisent le plus. Le chiffre = nombre de métiers.'},
+ {k:'e',t:'J’aime…',q:'Qu’est-ce que tu aimes ?',p:'Choisis jusqu’à 5 envies : celles qui te plaisent le plus. Ce sont tes choix les plus importants : seuls les métiers liés à au moins une de tes envies ressortent. Le chiffre = nombre de métiers.'},
  {k:'c',t:'Comment',q:'Comment tu te vois travailler ?',p:'Réponds seulement aux questions qui comptent pour toi. Clique encore sur une réponse pour l’enlever.'},
  {k:'q',t:'Je suis…',q:'Comment tu es ?',p:'Choisis les 3 phrases qui te ressemblent le plus. Elles servent à classer tes métiers : à égalité, ceux qui te ressemblent passent devant.'}
 ];
@@ -3067,8 +3073,8 @@ function crit(){
 }
 function results(){
  const [P0,N,Q]=crit(),onlyQ=!P0.length&&Q.length>0,P=onlyQ?Q:P0,pos=P.length,r=[];
- // les qualités départagent sans ajouter de métiers (sauf si on n'a choisi que des qualités)
- for(const m of M){if(N.some(x=>m.K.has(x)))continue;const s=P.filter(f=>f(m)).length,qs=Q.filter(f=>f(m)).length;if(pos&&!s)continue;r.push([s,m,qs])}
+ // les envies de l'étape 1 sont obligatoires (au moins une) ; les qualités départagent sans ajouter de métiers (sauf si on n'a choisi que des qualités)
+ for(const m of M){if(N.some(x=>m.K.has(x)))continue;if(sel.e.size&&![...sel.e].some(i=>m.E.has(i)))continue;const s=P.filter(f=>f(m)).length,qs=Q.filter(f=>f(m)).length;if(pos&&!s)continue;r.push([s,m,qs])}
  r.sort((a,b)=>b[0]-a[0]||b[2]-a[2]||b[1].p-a[1].p||a[1].l.localeCompare(b[1].l,'fr'));return [r,pos];
 }
 function picks(k){
@@ -3123,7 +3129,7 @@ function card(s,m,pos,open){
 }
 function drawResults(){
  view.innerHTML=`<div class="rstick" id="rstick"><div class="reshead"><h2 id="rt"></h2><span class="btns"><button class="btn go" id="keep">Garder mes résultats</button><button class="btn" data-go="back">◀ Modifier mes choix</button><button class="btn" id="reset">Recommencer</button><button class="btn rset" id="rset" aria-expanded="false">Réglages ▾</button></span></div>
- <div class="bar" id="bar"></div><div class="favbar" id="favbar"></div><div class="mode" id="mode" role="group" aria-label="Quels métiers afficher ?"></div></div>
+ <div class="bar" id="bar"></div><div class="favbar" id="favbar"></div><div class="mode" id="mode" role="group" aria-label="Quels métiers afficher ?"></div></div><div id="rspace" aria-hidden="true"></div>
  <div class="cards" id="cards"></div><button class="btn more" id="more" hidden>Voir plus de métiers</button>`;
  drawCards();
 }
