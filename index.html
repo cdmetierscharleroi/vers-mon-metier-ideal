@@ -105,6 +105,10 @@ main{max-width:960px;margin:0 auto;padding:24px max(4vw,16px) 40px}
 .reshead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .reshead h2{font-weight:900;font-size:clamp(24px,3.4vw,34px);margin:0;line-height:1.1}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.ptog{border:2px solid var(--line);background:var(--chip);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer;font-weight:800;font-size:15px}
+.ptog small{background:var(--hl);border-radius:999px;padding:1px 8px;margin-left:8px;font-size:13px}
+.ptog::before{content:"▸ "}.ptog[aria-expanded=true]::before{content:"▾ "}
+.ptog:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .mode{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px;background:var(--panel);border-radius:16px;padding:10px 12px}
 .mode .lab{font-weight:800;margin-right:4px}
 .seg{border:2px solid var(--line);background:var(--chip);border-radius:12px;padding:9px 14px;min-height:48px;cursor:pointer;font-weight:700;font-size:15px;text-align:left}
@@ -329,7 +333,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 <li><b>Un métier qui recrute ?</b> Dans « J’affine mon projet », tu peux choisir en haut de chaque étape de voir « Tous les métiers », « Ceux qui recrutent » ou « Ceux qui sont accessibles ». C’est facultatif. Les choix en gris ne mènent à aucun de ces métiers.</li>
 <li><b>Tu ne trouves pas un mot ?</b> Dans « J’affine mon projet », tape un verbe ou un mot dans la barre de recherche (soigner, voiture, enfants…). Tu peux aussi chercher ce mot dans toutes les activités des métiers.</li>
 <li><b>Regarde tes métiers.</b> Chaque métier a un pourcentage de correspondance : <span class="hdot" style="--pc:#5fc59e"></span> vert de 75 à 100 %, <span class="hdot" style="--pc:#68c8f1"></span> bleu de 50 à 74 %, <span class="hdot" style="--pc:#d5e1ec"></span> gris en dessous. Les plus proches de tes choix sont en haut. Le badge <span class="hdot" style="--pc:#f39008"></span> orange « Métier en pénurie » montre un métier qui recrute, le badge <span class="hdot" style="--pc:#5fc59e"></span> vert « Métier accessible » un métier accessible.</li>
-<li><b>Trop ou pas assez de métiers ?</b> Choisis « Au moins un de mes choix » ou « Tous mes choix en même temps ». Tu peux aussi retirer un choix en cliquant dessus, en haut de la page. Les boutons « Emploi », de la même couleur que les badges (orange pour les métiers qui recrutent, vert pour les métiers accessibles), gardent seulement ces métiers, et « Filtrer par domaine » garde un ou plusieurs domaines.</li>
+<li><b>Trop ou pas assez de métiers ?</b> Choisis « Au moins un de mes choix » ou « Tous mes choix en même temps ». Tu peux aussi retirer un choix : clique sur « Afficher mes choix » en haut de la page, puis sur le choix à enlever. Les boutons « Emploi », de la même couleur que les badges (orange pour les métiers qui recrutent, vert pour les métiers accessibles), gardent seulement ces métiers, et « Filtrer par domaine » garde un ou plusieurs domaines.</li>
 <li><b>Découvre un métier.</b> « Voir le détail » montre ce qu’on y fait et comment on travaille. « Fiche du métier » ouvre la fiche complète du Forem.</li>
 <li><b>Garde tes résultats.</b> Le bouton orange « Garder mes résultats » te donne un QR code à scanner avec ton téléphone, un lien à copier et une feuille à imprimer ou à enregistrer en PDF, avec le lien vers la fiche Infos Métiers de chaque métier. Avec le lien, tu retrouves exactement ta recherche.</li>
 </ol>
@@ -2742,6 +2746,10 @@ window.__refineClick=(e,st)=>{
  return false;
 };
 
+// « Tes choix » en haut des résultats : masqués par défaut, affichés à la demande (commun aux deux parcours)
+window.__showPicks=false;
+window.__bar=p=>{if(!p)return '<span class="hint" style="margin:0">Tu n’as rien choisi : voici tous les métiers. Clique sur une étape en haut pour commencer.</span>';const n=(p.match(/class="pick/g)||[]).length,o=window.__showPicks;
+ return `<button class="ptog" data-tp="1" aria-expanded="${o}">${o?'Masquer mes choix':'Afficher mes choix'}<small>${n}</small></button>${o?p:''}`};
 // Pourcentage de correspondance affiché sur chaque fiche
 window.__pct=(s,pos)=>{const p=Math.round(s/pos*100),c=p>=75?'#5fc59e':p>=50?'#68c8f1':'#d5e1ec';return `<span class="pct" style="--pc:${c}" title="${s} de tes ${pos} choix"><span class="pbar"><i style="width:${p}%"></i></span><b>${p} %</b> de correspondance <small>(${s} sur ${pos})</small></span>`};
 
@@ -2886,7 +2894,7 @@ function drawResults(){
 function drawCards(){
  const F=finalList(),r=F.list,pos=F.pos;
  document.getElementById('rt').textContent=r.length?`${r.length} métier${r.length>1?'s':''} pour toi`:'Aucun métier';
- const p=picks();document.getElementById('bar').innerHTML=p?`<span class="lab" style="font-weight:800">Tes choix :</span>${p}`:'<span class="hint" style="margin:0">Tu n’as rien choisi : voici tous les métiers. Clique sur une étape en haut pour commencer.</span>';
+ document.getElementById('bar').innerHTML=window.__bar(picks());
  document.getElementById('cards').innerHTML=r.length?r.slice(0,shown).map(([s,m])=>card(s,m,pos,opened.has(m.c))).join(''):'<div class="empty">Aucun métier avec ces réglages. Choisis « Au moins un de mes choix », retire un choix ou enlève un filtre.</div>';
  document.getElementById('more').hidden=r.length<=shown;
  const me=document.getElementById('mode');me.innerHTML=F.html;me.hidden=false;me.className='';
@@ -2900,6 +2908,7 @@ view.addEventListener('click',e=>{
  if(e.target.id=='reset'){for(const k in sel)sel[k].clear();q={};all={};RST.minK=null;RST.rd.clear();RST.rp=false;RST.ra=false;opened.clear();go(0);return}
  if(e.target.id=='more'){shown+=30;drawCards();return}
   const sc=e.target.closest('[data-sc]');if(sc){const v=+sc.dataset.sc;RST.rp=v==1;RST.ra=v==2;drawScope();changed();return}
+ if(e.target.closest('[data-tp]')){window.__showPicks=!window.__showPicks;drawCards();return}
  if(window.__refineClick(e,RST)){shown=30;drawCards();return}
  const jb=e.target.closest('[data-jump]');if(jb){const el=document.getElementById(jb.dataset.jump),bar=document.querySelector('.jump');if(el){const off=(bar?bar.offsetHeight:0)+12;try{window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-off,behavior:'smooth'})}catch(x){}}return}
  const ex=e.target.closest('[data-exp]');if(ex){exp[ex.dataset.exp]=!exp[ex.dataset.exp];drawList();return}
@@ -3081,7 +3090,7 @@ function drawResults(){
 function drawCards(){
  const F=finalList(),r=F.list,pos=F.pos;
  document.getElementById('rt').textContent=r.length?`${r.length} métier${r.length>1?'s':''} pour toi`:'Aucun métier';
- const p=picks();document.getElementById('bar').innerHTML=p?`<span class="lab" style="font-weight:800">Tes choix :</span>${p}`:'<span class="hint" style="margin:0">Tu n’as rien choisi : voici tous les métiers. Clique sur une étape en haut pour commencer.</span>';
+ document.getElementById('bar').innerHTML=window.__bar(picks());
  document.getElementById('cards').innerHTML=r.length?r.slice(0,shown).map(([s,m])=>card(s,m,pos,opened.has(m.c))).join(''):'<div class="empty">Aucun métier avec ces réglages. Choisis « Au moins un de mes choix », retire un choix ou enlève un filtre.</div>';
  document.getElementById('more').hidden=r.length<=shown;
  const me=document.getElementById('mode');me.innerHTML=F.html;me.hidden=false;me.className='';
@@ -3094,6 +3103,7 @@ view.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go=='back'?0:step+(+g.dataset.go));return}
  if(e.target.id=='reset'){sel.e.clear();sel.q.clear();for(const k in ans)delete ans[k];RST.minK=null;RST.rd.clear();RST.rp=false;RST.ra=false;opened.clear();go(0);return}
  if(e.target.id=='more'){shown+=30;drawCards();return}
+ if(e.target.closest('[data-tp]')){window.__showPicks=!window.__showPicks;drawCards();return}
  if(window.__refineClick(e,RST)){shown=30;drawCards();return}
  const jb=e.target.closest('[data-jump]');if(jb){const el=document.getElementById(jb.dataset.jump),bar=document.querySelector('.jump');if(el){const off=(bar?bar.offsetHeight:0)+12;try{window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-off,behavior:'smooth'})}catch(x){}}return}
  const o=e.target.closest('[data-open]');if(o){const c=o.dataset.open;opened.has(c)?opened.delete(c):opened.add(c);drawCards();return}
