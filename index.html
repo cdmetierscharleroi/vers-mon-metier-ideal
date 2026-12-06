@@ -104,6 +104,10 @@ main{max-width:960px;margin:0 auto;padding:24px max(4vw,16px) 40px}
 .btn.go{background:var(--orange);border-color:var(--orange);color:var(--navy)}
 .reshead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .reshead h2{font-weight:900;font-size:clamp(24px,3.4vw,34px);margin:0;line-height:1.1}
+.favbar{margin:0 0 12px}.favbar .btn small{background:var(--hl);border-radius:999px;padding:1px 8px;margin-left:8px;font-size:13px}
+.btn.fav[aria-pressed=true]{background:#fde3e4;border-color:#f58a8f;color:#14233a}
+.lab .lim{font-weight:600;color:var(--soft);font-size:13px}
+.rtn{font-size:.5em;font-weight:600;color:var(--soft);white-space:nowrap}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 .ptog{border:2px solid var(--line);background:var(--chip);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer;font-weight:800;font-size:15px}
 .ptog small{background:var(--hl);border-radius:999px;padding:1px 8px;margin-left:8px;font-size:13px}
@@ -132,7 +136,7 @@ main{max-width:960px;margin:0 auto;padding:24px max(4vw,16px) 40px}
 .det ul{margin:0;padding-left:18px}
 .det li b{background:var(--hl);border-radius:4px;padding:0 3px}
 .empty{background:var(--panel);border-radius:16px;padding:24px;font-size:17px}
-.more{margin:16px auto 0;display:block}
+.more{margin:16px auto 0;display:block}.more[hidden]{display:none}
 footer{max-width:960px;margin:0 auto;padding:0 max(4vw,16px) 32px;color:var(--soft);font-size:14px}
 @media(max-width:700px){.st{min-width:0;flex:1 1 calc(33% - 6px);padding:8px}.st span{font-size:13px}.st small{display:none}.top::before{width:140px;height:140px}.nav{flex-direction:column-reverse;align-items:stretch}.btns{justify-content:stretch}.btns .btn{flex:1}}
 @media(prefers-reduced-motion:no-preference){.q,.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
@@ -328,11 +332,11 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 <p class="hint">Cet outil t’aide à trouver des métiers qui te ressemblent. Il n’y a pas de bonne ou de mauvaise réponse, et tu peux changer d’avis à tout moment.</p>
 <ol class="hsteps">
 <li><b>Choisis ton parcours.</b> « Je découvre les métiers » (orange) : 3 questions simples, si tu ne sais pas encore quoi faire. « J’affine mon projet » (bleu) : 5 étapes plus détaillées, si tu as déjà une idée. Le bouton « Changer » en haut te ramène au choix du parcours.</li>
-<li><b>Réponds aux étapes.</b> Clique sur tout ce qui te plaît, autant que tu veux. Pas d’avis ? Clique sur « Passer ». La barre d’étapes en haut te permet d’aller où tu veux, et le compteur en bas te dit combien de métiers correspondent. Dans les longues listes, la ligne « Aller à » t’emmène directement à une rubrique et le bouton orange « ↑ Haut » te ramène en haut de la page.</li>
+<li><b>Réponds aux étapes.</b> Choisis ce qui te plaît le plus : le nombre de choix est limité à chaque étape (5 envies, 3 qualités…) pour garder l’essentiel. Quand un métier t’intéresse, clique sur « ♡ Garder ce métier » : tu le retrouves dans « Mes favoris ». Pas d’avis ? Clique sur « Passer ». La barre d’étapes en haut te permet d’aller où tu veux, et le compteur en bas te dit combien de métiers correspondent. Dans les longues listes, la ligne « Aller à » t’emmène directement à une rubrique et le bouton orange « ↑ Haut » te ramène en haut de la page.</li>
 <li><b>« Ça me plaît » ou « Éviter ».</b> Dans les questions sur la façon de travailler, « Éviter » retire les métiers concernés (par exemple le travail de nuit). Clique une deuxième fois sur une réponse pour l’enlever.</li>
 <li><b>Un métier qui recrute ?</b> Dans « J’affine mon projet », tu peux choisir en haut de chaque étape de voir « Tous les métiers », « Ceux qui recrutent » ou « Ceux qui sont accessibles ». C’est facultatif. Les choix en gris ne mènent à aucun de ces métiers.</li>
 <li><b>Tu ne trouves pas un mot ?</b> Dans « J’affine mon projet », tape un verbe ou un mot dans la barre de recherche (soigner, voiture, enfants…). Tu peux aussi chercher ce mot dans toutes les activités des métiers.</li>
-<li><b>Regarde tes métiers.</b> Chaque métier a un pourcentage de correspondance : <span class="hdot" style="--pc:#5fc59e"></span> vert de 75 à 100 %, <span class="hdot" style="--pc:#68c8f1"></span> bleu de 50 à 74 %, <span class="hdot" style="--pc:#d5e1ec"></span> gris en dessous. Les plus proches de tes choix sont en haut. Le badge <span class="hdot" style="--pc:#f39008"></span> orange « Métier en pénurie » montre un métier qui recrute, le badge <span class="hdot" style="--pc:#5fc59e"></span> vert « Métier accessible » un métier accessible.</li>
+<li><b>Regarde tes métiers.</b> Chaque métier a un pourcentage de correspondance : <span class="hdot" style="--pc:#5fc59e"></span> vert de 75 à 100 %, <span class="hdot" style="--pc:#68c8f1"></span> bleu de 50 à 74 %, <span class="hdot" style="--pc:#d5e1ec"></span> gris en dessous. Les 15 plus proches de tes choix s’affichent d’abord ; le bouton en bas de la liste montre les suivants. Le badge <span class="hdot" style="--pc:#f39008"></span> orange « Métier en pénurie » montre un métier qui recrute, le badge <span class="hdot" style="--pc:#5fc59e"></span> vert « Métier accessible » un métier accessible.</li>
 <li><b>Trop ou pas assez de métiers ?</b> Choisis « Au moins un de mes choix » ou « Tous mes choix en même temps ». Tu peux aussi retirer un choix : clique sur « Afficher mes choix » en haut de la page, puis sur le choix à enlever. Les boutons « Emploi », de la même couleur que les badges (orange pour les métiers qui recrutent, vert pour les métiers accessibles), gardent seulement ces métiers, et « Filtrer par domaine » garde un ou plusieurs domaines.</li>
 <li><b>Découvre un métier.</b> « Voir le détail » montre ce qu’on y fait et comment on travaille. « Fiche du métier » ouvre la fiche complète du Forem.</li>
 <li><b>Garde tes résultats.</b> Le bouton orange « Garder mes résultats » te donne un QR code à scanner avec ton téléphone, un lien à copier et une feuille à imprimer ou à enregistrer en PDF, avec le lien vers la fiche Infos Métiers de chaque métier. Avec le lien, tu retrouves exactement ta recherche.</li>
@@ -357,7 +361,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 <li><b>Parcours « Je découvre »</b> : chaque mot simple est relié aux données du Forem. Les envies correspondent à des familles de métiers officielles (par exemple « M’occuper des animaux » = famille A15 Soins aux animaux, plus l’élevage), les questions aux conditions d’exercice des fiches, et les phrases « Je suis… » aux softskills.</li>
 </ul>
 <h3>Comment le pourcentage est calculé</h3>
-<p>Nombre de choix positifs que le métier remplit, divisé par le nombre total de choix positifs. Les réponses « Éviter » ne comptent pas dans le pourcentage : elles retirent les métiers concernés. Couleurs : vert de 75 à 100 %, bleu de 50 à 74 %, gris en dessous. Les métiers sont classés du plus haut au plus bas pourcentage.</p>
+<p>Nombre de choix positifs que le métier remplit, divisé par le nombre total de choix positifs. Les qualités ne comptent pas dans ce calcul et n’ajoutent pas de métiers : elles départagent les métiers à égalité (sauf si on n’a choisi que des qualités). Les 15 métiers les plus proches s’affichent d’abord. Les réponses « Éviter » ne comptent pas dans le pourcentage : elles retirent les métiers concernés. Couleurs : vert de 75 à 100 %, bleu de 50 à 74 %, gris en dessous. Les métiers sont classés du plus haut au plus bas pourcentage.</p>
 <h3>Régler la liste des résultats</h3>
 <ul>
 <li><b>« Afficher les métiers avec »</b> : « Au moins un de mes choix » (par défaut, classés par pourcentage) ou « Tous mes choix en même temps ». Pour ajuster plus finement, il suffit de retirer un choix en cliquant dessus.</li>
@@ -2750,6 +2754,17 @@ window.__refineClick=(e,st)=>{
 window.__showPicks=false;
 window.__bar=p=>{if(!p)return '<span class="hint" style="margin:0">Tu n’as rien choisi : voici tous les métiers. Clique sur une étape en haut pour commencer.</span>';const n=(p.match(/class="pick/g)||[]).length,o=window.__showPicks;
  return `<button class="ptog" data-tp="1" aria-expanded="${o}">${o?'Masquer mes choix':'Afficher mes choix'}<small>${n}</small></button>${o?p:''}`};
+// Nombre maximum de choix par étape (les « Éviter » ne sont pas limités)
+window.__LIM={e:5,q:3,v:5,t:3,s:3,cy:5,d:3};
+window.__full=(n,max)=>{if(n<max)return false;toast.innerHTML=`Tu as déjà fait <b>${max} choix</b> ici, c’est le maximum. Retire un choix pour en ajouter un autre : en gardant l’essentiel, tes métiers ressortent mieux.`;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toast.hidden=true,7000);return true};
+window.__mineLab=(n,max,pre)=>`<span class="lab">Tes choix${max?` <small class="lim">(${pre||''}${n} sur ${max} max)</small>`:''} :</span>`;
+// Favoris : un cœur sur chaque fiche, une vue « Mes favoris »
+window.__favBtn=(c,on)=>`<button class="btn fav" data-fav="${c}" aria-pressed="${on}">${on?'♥ Dans mes favoris':'♡ Garder ce métier'}</button>`;
+window.__favBar=(n,only)=>only?'<button class="btn" data-favonly="1">◀ Revenir à tous mes métiers</button>':n?`<button class="btn favs" data-favonly="1">♥ Voir mes favoris <small>${n}</small></button>`:'<span class="hint" style="margin:0">Astuce : clique sur « ♡ Garder ce métier » pour mettre de côté les métiers qui t’intéressent.</span>';
+// Nombre de métiers montrés d'abord (les plus proches), puis par paquets
+window.__TOP=15;
+window.__head=(n,pos)=>!n?'Aucun métier':pos&&n>window.__TOP?`Tes ${window.__TOP} métiers les plus proches`:`${n} métier${n>1?'s':''} pour toi`;
+window.__moreTxt=(n,shown)=>{const k=Math.min(window.__TOP,n-shown);return `Voir ${k} métier${k>1?'s':''} de plus (${n-shown} autre${n-shown>1?'s':''} en tout)`};
 // Pourcentage de correspondance affiché sur chaque fiche
 window.__pct=(s,pos)=>{const p=Math.round(s/pos*100),c=p>=75?'#5fc59e':p>=50?'#68c8f1':'#d5e1ec';return `<span class="pct" style="--pc:${c}" title="${s} de tes ${pos} choix"><span class="pbar"><i style="width:${p}%"></i></span><b>${p} %</b> de correspondance <small>(${s} sur ${pos})</small></span>`};
 
@@ -2761,11 +2776,11 @@ window.__dec=s=>{if(/^ey/.test(s)){s=s.replace(/-/g,'+').replace(/_/g,'/');while
 function adultes(DATA){
 
 const STEPS=[
- {k:'v',t:'J’aime…',q:'Qu’est-ce que tu aimes faire ?',p:'Tape un verbe ou un mot (soigner, réparer, enfants, voiture…) ou choisis dans les rubriques. Tu peux en prendre plusieurs.',src:DATA.V,search:true},
- {k:'c',t:'Comment',q:'Comment veux-tu travailler ?',p:'Pour chaque situation, dis si ça te plaît ou si tu préfères l’éviter. « Éviter » retire les métiers concernés. Tu n’es pas obligé de tout remplir.',src:DATA.C},
- {k:'t',t:'Où',q:'Où aimerais-tu travailler ?',p:'Le type d’endroit ou d’employeur : un hôpital, un garage, une école, un magasin…',src:DATA.T,search:true},
- {k:'s',t:'Qualités',q:'Quelles sont tes qualités ?',p:'Choisis celles qui te ressemblent le plus. Ce sont les qualités que le Forem associe aux métiers.',src:DATA.S},
- {k:'d',t:'Domaines',q:'Un domaine t’attire ?',p:'Si tu veux rester dans un ou plusieurs domaines. Sinon, passe cette étape.',src:DATA.D}
+ {k:'v',t:'J’aime…',q:'Qu’est-ce que tu aimes faire ?',p:'Tape un verbe ou un mot (soigner, réparer, enfants, voiture…) ou choisis dans les rubriques. Garde l’essentiel : 5 choix au maximum.',src:DATA.V,search:true},
+ {k:'c',t:'Comment',q:'Comment veux-tu travailler ?',p:'Pour chaque situation, dis si ça te plaît ou si tu préfères l’éviter. « Éviter » retire les métiers concernés. Tu n’es pas obligé de tout remplir : 5 « Ça me plaît » au maximum, les « Éviter » ne sont pas limités.',src:DATA.C},
+ {k:'t',t:'Où',q:'Où aimerais-tu travailler ?',p:'Le type d’endroit ou d’employeur : un hôpital, un garage, une école, un magasin… 3 choix au maximum.',src:DATA.T,search:true},
+ {k:'s',t:'Qualités',q:'Quelles sont tes qualités ?',p:'Choisis les 3 qui te ressemblent le plus. Elles servent à classer tes métiers : à égalité, ceux qui demandent tes qualités passent devant.',src:DATA.S},
+ {k:'d',t:'Domaines',q:'Un domaine t’attire ?',p:'Si tu veux rester dans un domaine (3 au maximum). Sinon, passe cette étape.',src:DATA.D}
 ];
 // Verbes très généraux : pas mis en avant dans les idées (ils restent dans « Voir tous les verbes » et dans la recherche)
 const GENERIC=new Set(['Réaliser','Travailler','Mettre','Effectuer','Assurer','Tenir','Procéder','Donner','Apporter','Prendre','Faire','Participer','Contribuer','Utiliser','Appliquer','Définir','Établir','Déterminer','Identifier','Suivre','Vérifier','Contrôler','Préparer','Développer','Traiter','Mener','Assister','Proposer','Effectuer','Intervenir','Évaluer','Élaborer','Sélectionner','Enregistrer','Déclencher','Offrir','Actualiser','Constituer','Pratiquer','Adapter','Maintenir','Disposer','Veiller','Changer','Passer','Reporter','Différencier','Constater','Dresser','Signaler','Repérer','Interpréter','Optimiser','Démarrer','Positionner','Tester','Renseigner']);
@@ -2773,11 +2788,11 @@ const COL=['#5fc59e','#a58cc4','#68c8f1','#f39008','#f58a8f','#b9c7d8','#8fd9bd'
 // couleur du texte choisie automatiquement selon la clarté du fond
 const inkOn=h=>{const n=parseInt(h.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (0.299*r+0.587*g+0.114*b)>150?'#14233a':'#ffffff'};
 const sel={v:new Set(),w:new Set(),s:new Set(),t:new Set(),d:new Set(),cy:new Set(),cn:new Set()};
-let step=0,shown=30,q={},all={};
+let step=0,shown=window.__TOP,q={},all={};
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const RX={};const rx=w=>RX[w]||(RX[w]=new RegExp('(^|[^a-z0-9])'+norm(w).trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const M=DATA.M;
+const M=DATA.M,MI=new Map(M.map((m,i)=>[m.c,i]));
 const cnt={v:[],s:[],t:[],c:[],d:[]};
 for(const k in cnt) cnt[k]=new Array((k=='d'?DATA.D:DATA[k.toUpperCase()]).length).fill(0);
 for(const m of M){m.v.forEach(i=>cnt.v[i]++);m.s.forEach(i=>cnt.s[i]++);m.t.forEach(i=>cnt.t[i]++);m.k.forEach(i=>cnt.c[i]++);cnt.d[m.dm]++}
@@ -2801,16 +2816,18 @@ function picks(k){
  if(!k||k=='d')P.push(...[...sel.d].map(i=>['d',i,DATA.D[i]]));
  return P.map(([kk,i,t])=>`<button class="pick${kk=='cn'?' no':''}" data-k="${kk}" data-i="${esc(i)}" aria-label="Retirer ${esc(t)}">${esc(t)}</button>`).join('');
 }
-function score(m){let s=0;for(const i of sel.v)if(m.V.has(i))s++;for(const w of sel.w)if(rx(w).test(m.N))s++;for(const i of sel.s)if(m.S.has(i))s++;for(const i of sel.t)if(m.T.has(i))s++;for(const i of sel.cy)if(m.K.has(i))s++;return s}
+// Les qualités ne font pas apparaître de métiers : elles départagent ceux qui ont le même score (sauf si on n'a choisi que des qualités)
+function score(m){let s=0;for(const i of sel.v)if(m.V.has(i))s++;for(const w of sel.w)if(rx(w).test(m.N))s++;for(const i of sel.t)if(m.T.has(i))s++;for(const i of sel.cy)if(m.K.has(i))s++;return s}
+function qscore(m){let s=0;for(const i of sel.s)if(m.S.has(i))s++;return s}
 function results(){
- const pos=sel.v.size+sel.w.size+sel.s.size+sel.t.size+sel.cy.size;
+ const main=sel.v.size+sel.w.size+sel.t.size+sel.cy.size,onlyQ=!main&&sel.s.size>0,pos=onlyQ?sel.s.size:main;
  const r=[];
  for(const m of M){
   if(sel.d.size&&!sel.d.has(m.dm))continue;
   let bad=false;for(const i of sel.cn)if(m.K.has(i)){bad=true;break}if(bad)continue;
-  const s=score(m);if(pos&&!s)continue;r.push([s,m]);
+  const qs=qscore(m),s=onlyQ?qs:score(m);if(pos&&!s)continue;r.push([s,m,qs]);
  }
- r.sort((a,b)=>b[0]-a[0]||b[1].p-a[1].p||a[1].l.localeCompare(b[1].l,'fr'));
+ r.sort((a,b)=>b[0]-a[0]||b[2]-a[2]||b[1].p-a[1].p||a[1].l.localeCompare(b[1].l,'fr'));
  return [r,pos];
 }
 function drawSteps(){
@@ -2829,8 +2846,8 @@ function drawStep(){
  drawScope();drawList();drawMine();drawSteps();
 }
 function drawMine(){
- const s=STEPS[step],p=picks(s.k);
- document.getElementById('mine').innerHTML=p?`<span class="lab">Tes choix :</span>${p}`:'<span class="hint" style="margin:0">Aucun choix pour l’instant.</span>';
+ const s=STEPS[step],p=picks(s.k),mx=window.__LIM[s.k=='c'?'cy':s.k],n=s.k=='c'?sel.cy.size:s.k=='v'?sel.v.size+sel.w.size:sel[s.k].size;
+ document.getElementById('mine').innerHTML=p?window.__mineLab(n,mx,s.k=='c'?'« Ça me plaît » : ':'')+p:`<span class="hint" style="margin:0">Aucun choix pour l’instant${mx?` (${mx} au maximum${s.k=='c'?' pour « Ça me plaît »':''})`:''}.</span>`;
  document.getElementById('next').textContent=step==4?'Voir mes métiers ▶':(nsel(s.k)?'Suivant ▶':'Passer ▶');
 }
 // domaine principal de chaque verbe et de chaque lieu (celui où il revient le plus souvent)
@@ -2880,52 +2897,57 @@ function card(s,m,pos,open){
  return `<article class="card" style="border-left-color:${COL[m.dm]}"><h3>${esc(m.l)}</h3>
  <div class="meta"><span>${esc(DATA.D[m.dm])}</span>${m.p?'<span class="badge">Métier en pénurie</span>':''}${m.a?'<span class="badge acc">Métier accessible</span>':''}${pos?window.__pct(s,pos):''}</div>
  <p>${esc(m.d)}</p>${hit.length?`<div class="tags">${hit.map(h=>`<span class="tag">${esc(h)}</span>`).join('')}</div>`:''}
- <div class="acts"><button class="btn" data-open="${m.c}" aria-expanded="${open}">${open?'Masquer le détail':'Voir le détail'}</button>${m.u?`<a href="https://www.leforem.be/infos-metiers/metiers/${m.u}.html" target="_blank" rel="noopener">Fiche complète Infos Métiers</a>`:''}</div>
+ <div class="acts"><button class="btn" data-open="${m.c}" aria-expanded="${open}">${open?'Masquer le détail':'Voir le détail'}</button>${window.__favBtn(m.c,fav.has(m.c))}${m.u?`<a href="https://www.leforem.be/infos-metiers/metiers/${m.u}.html" target="_blank" rel="noopener">Fiche complète Infos Métiers</a>`:''}</div>
  ${open?`<div class="det"><div><h4>Ce que tu fais</h4><ul>${m.e.map(c=>`<li>${comp(c)}</li>`).join('')}</ul>${m.o.length?`<h4>Parfois aussi</h4><ul>${m.o.map(c=>`<li>${comp(c)}</li>`).join('')}</ul>`:''}</div>
  <div>${m.k.length?`<h4>Conditions de travail</h4><ul>${m.k.map(i=>`<li>${esc(DATA.C[i])}</li>`).join('')}</ul>`:''}${m.t.length?`<h4>Où</h4><ul>${m.t.map(i=>`<li>${esc(DATA.T[i])}</li>`).join('')}</ul>`:''}${m.s.length?`<h4>Qualités</h4><ul>${m.s.map(i=>`<li>${esc(DATA.S[i])}</li>`).join('')}</ul>`:''}</div></div>`:''}</article>`;
 }
-const opened=new Set();const RST={minK:null,rd:new Set(),rp:false,ra:false};const finalList=()=>{const [b,pos]=results();return Object.assign(window.__refine(b,pos,RST,DATA),{pos})};
+const opened=new Set(),fav=new Set();let favOnly=false;const RST={minK:null,rd:new Set(),rp:false,ra:false};const finalList=()=>{const [b,pos]=results();return Object.assign(window.__refine(b,pos,RST,DATA),{pos})};
 function drawResults(){
  view.innerHTML=`<div class="reshead"><h2 id="rt"></h2><span class="btns"><button class="btn go" id="keep">Garder mes résultats</button><button class="btn" data-go="back">◀ Modifier mes choix</button><button class="btn" id="reset">Recommencer</button></span></div>
- <div class="bar" id="bar"></div><div class="mode" id="mode" role="group" aria-label="Quels métiers afficher ?"></div>
+ <div class="bar" id="bar"></div><div class="favbar" id="favbar"></div><div class="mode" id="mode" role="group" aria-label="Quels métiers afficher ?"></div>
  <div class="cards" id="cards"></div><button class="btn more" id="more" hidden>Voir plus de métiers</button>`;
  drawCards();
 }
 function drawCards(){
- const F=finalList(),r=F.list,pos=F.pos;
- document.getElementById('rt').textContent=r.length?`${r.length} métier${r.length>1?'s':''} pour toi`:'Aucun métier';
+ const F=finalList(),pos=F.pos;let r=F.list;
+ if(favOnly){const sc=new Map(results()[0].map(x=>[x[1].c,x]));r=M.filter(m=>fav.has(m.c)).map(m=>sc.get(m.c)||[0,m,0]).sort((a,b)=>b[0]-a[0]||a[1].l.localeCompare(b[1].l,'fr'))}
+ document.getElementById('rt').innerHTML=favOnly?`Mes métiers favoris <small class="rtn">${r.length}</small>`:window.__head(r.length,pos)+(pos&&r.length>window.__TOP?` <small class="rtn">sur ${r.length} métiers</small>`:'');
+ document.getElementById('favbar').innerHTML=window.__favBar(fav.size,favOnly);
  document.getElementById('bar').innerHTML=window.__bar(picks());
- document.getElementById('cards').innerHTML=r.length?r.slice(0,shown).map(([s,m])=>card(s,m,pos,opened.has(m.c))).join(''):'<div class="empty">Aucun métier avec ces réglages. Choisis « Au moins un de mes choix », retire un choix ou enlève un filtre.</div>';
- document.getElementById('more').hidden=r.length<=shown;
- const me=document.getElementById('mode');me.innerHTML=F.html;me.hidden=false;me.className='';
+ document.getElementById('cards').innerHTML=r.length?r.slice(0,favOnly?r.length:shown).map(([s,m])=>card(s,m,pos,opened.has(m.c))).join(''):(favOnly?'<div class="empty">Tu n’as pas encore de favori.</div>':'<div class="empty">Aucun métier avec ces réglages. Choisis « Au moins un de mes choix », retire un choix ou enlève un filtre.</div>');
+ {const mo=document.getElementById('more');mo.hidden=favOnly||r.length<=shown;mo.textContent=window.__moreTxt(r.length,shown)}
+ const me=document.getElementById('mode');me.innerHTML=F.html;me.hidden=favOnly;me.className='';
  drawSteps();
 }
-function go(n){step=Math.max(0,Math.min(5,n));shown=30;step==5?drawResults():drawStep();try{window.scrollTo({top:0})}catch(e){}}
-function changed(){shown=30;if(step==5)drawCards();else{drawList();drawMine();drawSteps()}}
+function go(n){favOnly=false;toast.hidden=true;step=Math.max(0,Math.min(5,n));shown=window.__TOP;step==5?drawResults():drawStep();try{window.scrollTo({top:0})}catch(e){}}
+function changed(){shown=window.__TOP;if(step==5)drawCards();else{drawList();drawMine();drawSteps()}}
 stepsEl.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)go(+b.dataset.s)});
 view.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go=='back'?0:step+(+g.dataset.go));return}
- if(e.target.id=='reset'){for(const k in sel)sel[k].clear();q={};all={};RST.minK=null;RST.rd.clear();RST.rp=false;RST.ra=false;opened.clear();go(0);return}
- if(e.target.id=='more'){shown+=30;drawCards();return}
+ if(e.target.id=='reset'){for(const k in sel)sel[k].clear();q={};all={};RST.minK=null;RST.rd.clear();RST.rp=false;RST.ra=false;opened.clear();fav.clear();go(0);return}
+ if(e.target.id=='more'){shown+=window.__TOP;drawCards();return}
+ const fv=e.target.closest('[data-fav]');if(fv){const c=fv.dataset.fav;fav.has(c)?fav.delete(c):fav.add(c);if(favOnly&&!fav.size)favOnly=false;drawCards();return}
+ if(e.target.closest('[data-favonly]')){favOnly=!favOnly;drawCards();try{window.scrollTo({top:0})}catch(x){}return}
   const sc=e.target.closest('[data-sc]');if(sc){const v=+sc.dataset.sc;RST.rp=v==1;RST.ra=v==2;drawScope();changed();return}
  if(e.target.closest('[data-tp]')){window.__showPicks=!window.__showPicks;drawCards();return}
- if(window.__refineClick(e,RST)){shown=30;drawCards();return}
+ if(window.__refineClick(e,RST)){shown=window.__TOP;drawCards();return}
  const jb=e.target.closest('[data-jump]');if(jb){const el=document.getElementById(jb.dataset.jump),bar=document.querySelector('.jump');if(el){const off=(bar?bar.offsetHeight:0)+12;try{window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-off,behavior:'smooth'})}catch(x){}}return}
  const ex=e.target.closest('[data-exp]');if(ex){exp[ex.dataset.exp]=!exp[ex.dataset.exp];drawList();return}
  const o=e.target.closest('[data-open]');if(o){const c=o.dataset.open;opened.has(c)?opened.delete(c):opened.add(c);drawCards();return}
  const pk=e.target.closest('.pick');if(pk){const k=pk.dataset.k;sel[k].delete(k=='w'?pk.dataset.i:+pk.dataset.i);changed();return}
- const bw=e.target.closest('[data-w]');if(bw&&!bw.disabled){const w=bw.dataset.w;sel.w.has(w)?sel.w.delete(w):sel.w.add(w);changed();return}
+ const bw=e.target.closest('[data-w]');if(bw&&!bw.disabled){const w=bw.dataset.w;if(sel.w.has(w))sel.w.delete(w);else{if(window.__full(sel.v.size+sel.w.size,window.__LIM.v))return;sel.w.add(w)}changed();return}
  const b=e.target.closest('button[data-i]');if(!b||b.disabled)return;const i=+b.dataset.i,k=STEPS[step].k;
- if(k=='c'){const y=b.classList.contains('y'),A=y?sel.cy:sel.cn,O=y?sel.cn:sel.cy;if(A.has(i))A.delete(i);else{A.add(i);O.delete(i)}}
- else sel[k].has(i)?sel[k].delete(i):sel[k].add(i);
+ if(k=='c'){const y=b.classList.contains('y'),A=y?sel.cy:sel.cn,O=y?sel.cn:sel.cy;if(A.has(i))A.delete(i);else{if(y&&window.__full(sel.cy.size,window.__LIM.cy))return;A.add(i);O.delete(i)}}
+ else if(sel[k].has(i))sel[k].delete(i);else{if(window.__full(k=='v'?sel.v.size+sel.w.size:sel[k].size,window.__LIM[k]))return;sel[k].add(i)}
  changed();
 });
 
 window.__state={v:'affiner',
- get:()=>({v:[...sel.v],w:[...sel.w],s:[...sel.s],t:[...sel.t],d:[...sel.d],y:[...sel.cy],n:[...sel.cn],k:RST.minK,rd:[...RST.rd],rp:RST.rp?1:0,ra:RST.ra?1:0}),
- set:o=>{const A=window.__A;A(o.v,sel.v,DATA.V.length);(o.w||[]).forEach(x=>{if(typeof x=='string'&&x.length<60)sel.w.add(x)});A(o.s,sel.s,DATA.S.length);A(o.t,sel.t,DATA.T.length);A(o.d,sel.d,DATA.D.length);A(o.y,sel.cy,DATA.C.length);A(o.n,sel.cn,DATA.C.length);RST.minK=typeof o.k=='number'?o.k:null;A(o.rd,RST.rd,DATA.D.length);RST.rp=!!o.rp;RST.ra=!!o.ra;go(5)},
+ get:()=>({v:[...sel.v],w:[...sel.w],s:[...sel.s],t:[...sel.t],d:[...sel.d],y:[...sel.cy],n:[...sel.cn],k:RST.minK,rd:[...RST.rd],rp:RST.rp?1:0,ra:RST.ra?1:0,f:[...fav].map(c=>MI.get(c)).filter(x=>x!=null)}),
+ set:o=>{const A=window.__A;A(o.v,sel.v,DATA.V.length);(o.w||[]).forEach(x=>{if(typeof x=='string'&&x.length<60)sel.w.add(x)});A(o.s,sel.s,DATA.S.length);A(o.t,sel.t,DATA.T.length);A(o.d,sel.d,DATA.D.length);A(o.y,sel.cy,DATA.C.length);A(o.n,sel.cn,DATA.C.length);RST.minK=typeof o.k=='number'?o.k:null;A(o.rd,RST.rd,DATA.D.length);RST.rp=!!o.rp;RST.ra=!!o.ra;(o.f||[]).forEach(i=>{if(typeof i=='number'&&M[i])fav.add(M[i].c)});go(5)},
  labels:()=>[...[...sel.v].map(i=>DATA.V[i]),...[...sel.w].map(w=>'« '+w+' »'),...[...sel.cy].map(i=>DATA.C[i]),...[...sel.cn].map(i=>'Éviter : '+DATA.C[i]),...[...sel.t].map(i=>DATA.T[i]),...[...sel.s].map(i=>DATA.S[i]),...[...sel.d].map(i=>DATA.D[i])],
- final:()=>finalList()};
+ final:()=>finalList(),
+ favs:()=>M.filter(m=>fav.has(m.c))};
 go(0);
 }
 function jeunes(DATA){
@@ -3007,7 +3029,7 @@ const Ci={};DATA.C.forEach((c,i)=>Ci[fixq(c)]=i);const Si={};DATA.S.forEach((s,i
 const cidx=l=>l.map(x=>Ci[fixq(x)]).filter(x=>x!==undefined);
 QS.forEach(q=>{for(const a of [q[1],q[2]])if(a){a.p=cidx(a[1]);a.n=cidx(a[2])}});
 QUAL.forEach(x=>x.ix=x[1].map(s=>Si[fixq(s)]).filter(i=>i!==undefined));
-const M=DATA.M;
+const M=DATA.M,MI=new Map(M.map((m,i)=>[m.c,i]));
 M.forEach(m=>{m.K=new Set(m.k);m.S=new Set(m.s);m.E=new Set(ENV.map((e,i)=>e.p.some(p=>m.c.startsWith(p))?i:-1).filter(i=>i>=0))});
 const envCnt=ENV.map((e,i)=>M.filter(m=>m.E.has(i)).length);
 const qualCnt=QUAL.map(x=>M.filter(m=>x.ix.some(i=>m.S.has(i))).length);
@@ -3015,21 +3037,22 @@ const COL=['#5fc59e','#a58cc4','#68c8f1','#f39008','#f58a8f','#b9c7d8','#8fd9bd'
 const inkOn=h=>{const n=parseInt(h.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (0.299*r+0.587*g+0.114*b)>150?'#14233a':'#ffffff'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const STEPS=[
- {k:'e',t:'J’aime…',q:'Qu’est-ce que tu aimes ?',p:'Clique sur tout ce qui te plaît, autant que tu veux. Le chiffre = nombre de métiers.'},
+ {k:'e',t:'J’aime…',q:'Qu’est-ce que tu aimes ?',p:'Choisis jusqu’à 5 envies : celles qui te plaisent le plus. Le chiffre = nombre de métiers.'},
  {k:'c',t:'Comment',q:'Comment tu te vois travailler ?',p:'Réponds seulement aux questions qui comptent pour toi. Clique encore sur une réponse pour l’enlever.'},
- {k:'q',t:'Je suis…',q:'Comment tu es ?',p:'Choisis les phrases qui te ressemblent le plus.'}
+ {k:'q',t:'Je suis…',q:'Comment tu es ?',p:'Choisis les 3 phrases qui te ressemblent le plus. Elles servent à classer tes métiers : à égalité, ceux qui te ressemblent passent devant.'}
 ];
-const sel={e:new Set(),q:new Set()},ans={};let step=0,shown=30;const opened=new Set();const RST={minK:null,rd:new Set(),rp:false,ra:false};const finalList=()=>{const [b,pos]=results();return Object.assign(window.__refine(b,pos,RST,DATA),{pos})};
+const sel={e:new Set(),q:new Set()},ans={};let step=0,shown=window.__TOP;const opened=new Set(),fav=new Set();let favOnly=false;const RST={minK:null,rd:new Set(),rp:false,ra:false};const finalList=()=>{const [b,pos]=results();return Object.assign(window.__refine(b,pos,RST,DATA),{pos})};
 const nsel=k=>k=='c'?Object.keys(ans).length:sel[k].size;
 function crit(){
- const P=[];sel.e.forEach(i=>P.push(m=>m.E.has(i)));sel.q.forEach(i=>P.push(m=>QUAL[i].ix.some(x=>m.S.has(x))));
+ const P=[],Q=[];sel.e.forEach(i=>P.push(m=>m.E.has(i)));sel.q.forEach(i=>Q.push(m=>QUAL[i].ix.some(x=>m.S.has(x))));
  const N=[];for(const qi in ans){const a=QS[qi][ans[qi]=='a'?1:2];if(a.p.length)P.push(m=>a.p.some(x=>m.K.has(x)));a.n.forEach(x=>N.push(x))}
- return [P,N];
+ return [P,N,Q];
 }
 function results(){
- const [P,N]=crit(),pos=P.length,r=[];
- for(const m of M){if(N.some(x=>m.K.has(x)))continue;const s=P.filter(f=>f(m)).length;if(pos&&!s)continue;r.push([s,m])}
- r.sort((a,b)=>b[0]-a[0]||a[1].l.localeCompare(b[1].l,'fr'));return [r,pos];
+ const [P0,N,Q]=crit(),onlyQ=!P0.length&&Q.length>0,P=onlyQ?Q:P0,pos=P.length,r=[];
+ // les qualités départagent sans ajouter de métiers (sauf si on n'a choisi que des qualités)
+ for(const m of M){if(N.some(x=>m.K.has(x)))continue;const s=P.filter(f=>f(m)).length,qs=Q.filter(f=>f(m)).length;if(pos&&!s)continue;r.push([s,m,qs])}
+ r.sort((a,b)=>b[0]-a[0]||b[2]-a[2]||b[1].p-a[1].p||a[1].l.localeCompare(b[1].l,'fr'));return [r,pos];
 }
 function picks(k){
  const out=[];
@@ -3061,8 +3084,8 @@ function drawList(){
  L.innerHTML=`<div class="tiles">${QUAL.map((x,i)=>`<button class="tile" data-i="${i}" aria-pressed="${sel.q.has(i)}"><span>${esc(x[0])}</span><small>${qualCnt[i]} métiers</small></button>`).join('')}</div>`;
 }
 function drawMine(){
- const s=STEPS[step],p=picks(s.k);
- document.getElementById('mine').innerHTML=p?`<span class="lab">Tes choix :</span>${p}`:'<span class="hint" style="margin:0">Aucun choix pour l’instant.</span>';
+ const s=STEPS[step],p=picks(s.k),mx=window.__LIM[s.k];
+ document.getElementById('mine').innerHTML=p?window.__mineLab(s.k=='c'?0:sel[s.k].size,mx)+p:`<span class="hint" style="margin:0">Aucun choix pour l’instant${mx?` (${mx} au maximum)`:''}.</span>`;
  document.getElementById('next').textContent=step==2?'Voir mes métiers ▶':(nsel(s.k)?'Suivant ▶':'Passer ▶');
 }
 function drawStep(){
@@ -3077,45 +3100,50 @@ function card(s,m,pos,open){
  return `<article class="card" style="border-left-color:${COL[m.dm]}"><h3>${esc(m.l)}</h3>
  <div class="meta"><span>${esc(DATA.D[m.dm])}</span>${m.p?'<span class="badge">On recrute (métier en pénurie)</span>':''}${m.a?'<span class="badge acc">Métier accessible</span>':''}${pos?window.__pct(s,pos):''}</div>
  <p>${esc(m.d)}</p>${hit.length?`<div class="tags">${hit.map(h=>`<span class="tag">${esc(h)}</span>`).join('')}</div>`:''}
- <div class="acts"><button class="btn" data-open="${m.c}" aria-expanded="${open}">${open?'Masquer':'Ce qu’on y fait'}</button>${m.u?`<a href="https://www.leforem.be/infos-metiers/metiers/${m.u}.html" target="_blank" rel="noopener">Fiche du métier</a>`:''}</div>
+ <div class="acts"><button class="btn" data-open="${m.c}" aria-expanded="${open}">${open?'Masquer':'Ce qu’on y fait'}</button>${window.__favBtn(m.c,fav.has(m.c))}${m.u?`<a href="https://www.leforem.be/infos-metiers/metiers/${m.u}.html" target="_blank" rel="noopener">Fiche du métier</a>`:''}</div>
  ${open?`<div class="det"><div><h4>Ce que tu fais</h4><ul>${m.e.slice(0,8).map(c=>`<li>${esc(c[0])}</li>`).join('')}</ul></div>
  <div>${m.k.length?`<h4>Comment on travaille</h4><ul>${m.k.map(i=>`<li>${esc(DATA.C[i])}</li>`).join('')}</ul>`:''}${m.s.length?`<h4>Qualités utiles</h4><ul>${m.s.map(i=>`<li>${esc(DATA.S[i])}</li>`).join('')}</ul>`:''}</div></div>`:''}</article>`;
 }
 function drawResults(){
  view.innerHTML=`<div class="reshead"><h2 id="rt"></h2><span class="btns"><button class="btn go" id="keep">Garder mes résultats</button><button class="btn" data-go="back">◀ Modifier mes choix</button><button class="btn" id="reset">Recommencer</button></span></div>
- <div class="bar" id="bar"></div><div class="mode" id="mode" role="group" aria-label="Quels métiers afficher ?"></div>
+ <div class="bar" id="bar"></div><div class="favbar" id="favbar"></div><div class="mode" id="mode" role="group" aria-label="Quels métiers afficher ?"></div>
  <div class="cards" id="cards"></div><button class="btn more" id="more" hidden>Voir plus de métiers</button>`;
  drawCards();
 }
 function drawCards(){
- const F=finalList(),r=F.list,pos=F.pos;
- document.getElementById('rt').textContent=r.length?`${r.length} métier${r.length>1?'s':''} pour toi`:'Aucun métier';
+ const F=finalList(),pos=F.pos;let r=F.list;
+ if(favOnly){const sc=new Map(results()[0].map(x=>[x[1].c,x]));r=M.filter(m=>fav.has(m.c)).map(m=>sc.get(m.c)||[0,m,0]).sort((a,b)=>b[0]-a[0]||a[1].l.localeCompare(b[1].l,'fr'))}
+ document.getElementById('rt').innerHTML=favOnly?`Mes métiers favoris <small class="rtn">${r.length}</small>`:window.__head(r.length,pos)+(pos&&r.length>window.__TOP?` <small class="rtn">sur ${r.length} métiers</small>`:'');
+ document.getElementById('favbar').innerHTML=window.__favBar(fav.size,favOnly);
  document.getElementById('bar').innerHTML=window.__bar(picks());
- document.getElementById('cards').innerHTML=r.length?r.slice(0,shown).map(([s,m])=>card(s,m,pos,opened.has(m.c))).join(''):'<div class="empty">Aucun métier avec ces réglages. Choisis « Au moins un de mes choix », retire un choix ou enlève un filtre.</div>';
- document.getElementById('more').hidden=r.length<=shown;
- const me=document.getElementById('mode');me.innerHTML=F.html;me.hidden=false;me.className='';
+ document.getElementById('cards').innerHTML=r.length?r.slice(0,favOnly?r.length:shown).map(([s,m])=>card(s,m,pos,opened.has(m.c))).join(''):(favOnly?'<div class="empty">Tu n’as pas encore de favori.</div>':'<div class="empty">Aucun métier avec ces réglages. Choisis « Au moins un de mes choix », retire un choix ou enlève un filtre.</div>');
+ {const mo=document.getElementById('more');mo.hidden=favOnly||r.length<=shown;mo.textContent=window.__moreTxt(r.length,shown)}
+ const me=document.getElementById('mode');me.innerHTML=F.html;me.hidden=favOnly;me.className='';
  drawSteps();
 }
-function go(n){step=Math.max(0,Math.min(3,n));shown=30;step==3?drawResults():drawStep();try{window.scrollTo({top:0})}catch(e){}}
-function changed(){shown=30;if(step==3)drawCards();else{drawList();drawMine();drawSteps()}}
+function go(n){favOnly=false;toast.hidden=true;step=Math.max(0,Math.min(3,n));shown=window.__TOP;step==3?drawResults():drawStep();try{window.scrollTo({top:0})}catch(e){}}
+function changed(){shown=window.__TOP;if(step==3)drawCards();else{drawList();drawMine();drawSteps()}}
 stepsEl.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)go(+b.dataset.s)});
 view.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go=='back'?0:step+(+g.dataset.go));return}
- if(e.target.id=='reset'){sel.e.clear();sel.q.clear();for(const k in ans)delete ans[k];RST.minK=null;RST.rd.clear();RST.rp=false;RST.ra=false;opened.clear();go(0);return}
- if(e.target.id=='more'){shown+=30;drawCards();return}
+ if(e.target.id=='reset'){sel.e.clear();sel.q.clear();for(const k in ans)delete ans[k];RST.minK=null;RST.rd.clear();RST.rp=false;RST.ra=false;opened.clear();fav.clear();go(0);return}
+ if(e.target.id=='more'){shown+=window.__TOP;drawCards();return}
+ const fv=e.target.closest('[data-fav]');if(fv){const c=fv.dataset.fav;fav.has(c)?fav.delete(c):fav.add(c);if(favOnly&&!fav.size)favOnly=false;drawCards();return}
+ if(e.target.closest('[data-favonly]')){favOnly=!favOnly;drawCards();try{window.scrollTo({top:0})}catch(x){}return}
  if(e.target.closest('[data-tp]')){window.__showPicks=!window.__showPicks;drawCards();return}
- if(window.__refineClick(e,RST)){shown=30;drawCards();return}
+ if(window.__refineClick(e,RST)){shown=window.__TOP;drawCards();return}
  const jb=e.target.closest('[data-jump]');if(jb){const el=document.getElementById(jb.dataset.jump),bar=document.querySelector('.jump');if(el){const off=(bar?bar.offsetHeight:0)+12;try{window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-off,behavior:'smooth'})}catch(x){}}return}
  const o=e.target.closest('[data-open]');if(o){const c=o.dataset.open;opened.has(c)?opened.delete(c):opened.add(c);drawCards();return}
  const pk=e.target.closest('.pick');if(pk){const k=pk.dataset.k;if(k=='c')delete ans[pk.dataset.i];else sel[k].delete(+pk.dataset.i);changed();return}
  const an=e.target.closest('[data-q]');if(an){const q=an.dataset.q,a=an.dataset.a;if(ans[q]==a)delete ans[q];else ans[q]=a;changed();return}
- const b=e.target.closest('button[data-i]');if(!b||b.disabled)return;const i=+b.dataset.i,k=STEPS[step].k;sel[k].has(i)?sel[k].delete(i):sel[k].add(i);changed();
+ const b=e.target.closest('button[data-i]');if(!b||b.disabled)return;const i=+b.dataset.i,k=STEPS[step].k;if(sel[k].has(i))sel[k].delete(i);else{if(window.__full(sel[k].size,window.__LIM[k]))return;sel[k].add(i)}changed();
 });
 window.__state={v:'decouvrir',
- get:()=>({e:[...sel.e],q:[...sel.q],a:Object.keys(ans).map(qi=>+qi*2+(ans[qi]=='b'?1:0)),k:RST.minK,rd:[...RST.rd],rp:RST.rp?1:0,ra:RST.ra?1:0}),
- set:o=>{const A=window.__A;A(o.e,sel.e,ENV.length);A(o.q,sel.q,QUAL.length);(o.a||[]).forEach(x=>{if(typeof x!='number')return;const qi=x>>1,b=x&1;if(QS[qi]&&QS[qi][b?2:1])ans[qi]=b?'b':'a'});RST.minK=typeof o.k=='number'?o.k:null;A(o.rd,RST.rd,DATA.D.length);RST.rp=!!o.rp;RST.ra=!!o.ra;go(3)},
+ get:()=>({e:[...sel.e],q:[...sel.q],a:Object.keys(ans).map(qi=>+qi*2+(ans[qi]=='b'?1:0)),k:RST.minK,rd:[...RST.rd],rp:RST.rp?1:0,ra:RST.ra?1:0,f:[...fav].map(c=>MI.get(c)).filter(x=>x!=null)}),
+ set:o=>{const A=window.__A;A(o.e,sel.e,ENV.length);A(o.q,sel.q,QUAL.length);(o.a||[]).forEach(x=>{if(typeof x!='number')return;const qi=x>>1,b=x&1;if(QS[qi]&&QS[qi][b?2:1])ans[qi]=b?'b':'a'});RST.minK=typeof o.k=='number'?o.k:null;A(o.rd,RST.rd,DATA.D.length);RST.rp=!!o.rp;RST.ra=!!o.ra;(o.f||[]).forEach(i=>{if(typeof i=='number'&&M[i])fav.add(M[i].c)});go(3)},
  labels:()=>[...[...sel.e].map(i=>ENV[i].l),...Object.keys(ans).map(qi=>QS[qi][0].replace(' ?','')+' : '+QS[qi][ans[qi]=='a'?1:2][0]),...[...sel.q].map(i=>QUAL[i][0])],
- final:()=>finalList()};
+ final:()=>finalList(),
+ favs:()=>M.filter(m=>fav.has(m.c))};
 go(0);
 }
 
@@ -3164,11 +3192,11 @@ function start(v){
  document.getElementById('keep-copy').addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(lk.value);ok=true}catch(x){try{lk.select();ok=document.execCommand('copy')}catch(y){}}msg.textContent=ok?'Lien copié. Colle-le dans un mail ou un message avec Ctrl + V.':'Sélectionne le lien et copie-le avec Ctrl + C.'});
  document.getElementById('keep-print').addEventListener('click',async()=>{
   const S=window.__state,F=S.final(),L=link(),P=document.getElementById('print-area'),d=new Date();
-  const top=F.list;const FURL=u=>'https://www.leforem.be/infos-metiers/metiers/'+u+'.html';
+  const top=F.list.slice(0,window.__TOP),FAV=S.favs?S.favs():[];const FURL=u=>'https://www.leforem.be/infos-metiers/metiers/'+u+'.html';
   P.innerHTML=`<h1>Vers mon métier idéal</h1><p class="pmeta">Cité des Métiers de Charleroi · ${S.v=='decouvrir'?'Je découvre les métiers':'J’affine mon projet'} · ${d.toLocaleDateString('fr-BE')}</p>
   <div class="pcols"><div><h2>Mes choix</h2>${S.labels().length?'<ul>'+S.labels().map(x=>`<li>${e0(x)}</li>`).join('')+'</ul>':'<p>Aucun choix.</p>'}${F.pos>=2?`<p>Réglage : ${F.k>=F.pos?'tous mes choix en même temps':'au moins un de mes choix'}.</p>`:''}</div>
   <div class="pqr"><div id="pqr"></div><p>Scanne ce code ou ouvre le lien pour retrouver cette recherche.</p></div></div>
-  <h2>Mes métiers (${F.list.length})</h2><p class="pnote">Dans le PDF, clique sur le nom d’un métier ou sur son adresse pour ouvrir sa fiche sur Infos Métiers (Le Forem). Sur papier, tape l’adresse dans ton navigateur ou scanne le QR code.</p>
+  ${FAV.length?`<h2>Mes métiers favoris (${FAV.length})</h2><table><thead><tr><th>%</th><th>Métier</th><th>Domaine</th></tr></thead><tbody>${FAV.map(m=>{const x=F.list.find(y=>y[1]===m);return [x?x[0]:0,m]}).map(([s,m])=>`<tr><td>${F.pos?Math.round(s/F.pos*100)+' %':''}</td><td>${m.u?`<a href="${FURL(e0(m.u))}"><b>${e0(m.l)}</b></a>`:`<b>${e0(m.l)}</b>`}${m.p?' · en pénurie':''}${m.a?' · accessible':''}${m.u?`<br><a class="purl" href="${FURL(e0(m.u))}">${FURL(e0(m.u))}</a>`:''}</td><td>${e0(DATA.D[m.dm])}</td></tr>`).join('')}</tbody></table>`:''}<h2>${F.pos&&F.list.length>top.length?`Mes ${top.length} métiers les plus proches (sur ${F.list.length})`:`Mes métiers (${F.list.length})`}</h2><p class="pnote">Dans le PDF, clique sur le nom d’un métier ou sur son adresse pour ouvrir sa fiche sur Infos Métiers (Le Forem). Sur papier, tape l’adresse dans ton navigateur ou scanne le QR code.</p>
   <table><thead><tr><th>%</th><th>Métier</th><th>Domaine</th></tr></thead><tbody>${top.map(([s,m])=>`<tr><td>${F.pos?Math.round(s/F.pos*100)+' %':''}</td><td>${m.u?`<a href="${FURL(e0(m.u))}"><b>${e0(m.l)}</b></a>`:`<b>${e0(m.l)}</b>`}${m.p?' · en pénurie':''}${m.a?' · accessible':''}${m.u?`<br><a class="purl" href="${FURL(e0(m.u))}">${FURL(e0(m.u))}</a>`:''}</td><td>${e0(DATA.D[m.dm])}</td></tr>`).join('')}</tbody></table>
   <p class="plink"><b>Lien de la recherche :</b> ${e0(L)}</p><p class="pfoot">Source : Le Forem, Infos Métiers. Vérifie toujours la fiche complète du métier.</p>`;
   await drawQR(document.getElementById('pqr'),L,150);
